@@ -1,0 +1,42 @@
+{
+  "type": "listen-along",
+  "title": "wissen",
+  "presentation": "card",
+  "defaultOpen": true,
+  "content": {
+    "instructions": "“wissen” means \"to know a fact\". It is irregular in the singular and often introduces an indirect question. Do not confuse it with “kennen” (to know a person or a place). Examples: Ich weiß nicht, wann der Zug fährt. Listen to the forms, or click a row to hear it.",
+    "audio": {
+      "src": "audio/lo-11-reisen-reservierungen/u11_g-wissen.mp3",
+      "label": "Listen to wissen"
+    },
+    "caption": "wissen",
+    "headings": ["Pronoun", "wissen"],
+    "rows": [
+      {
+        "cells": ["ich", "weiß"],
+        "start": 0.0
+      },
+      {
+        "cells": ["du", "weißt"],
+        "start": 0.77
+      },
+      {
+        "cells": ["er / sie / es", "weiß"],
+        "start": 1.39
+      },
+      {
+        "cells": ["wir", "wissen"],
+        "start": 2.05
+      },
+      {
+        "cells": ["ihr", "wisst"],
+        "start": 2.66
+      },
+      {
+        "cells": ["sie / Sie", "wissen"],
+        "start": 3.43
+      }
+    ],
+    "end": 4.55
+  }
+}

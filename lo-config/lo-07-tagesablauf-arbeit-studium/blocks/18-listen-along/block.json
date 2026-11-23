@@ -1,0 +1,42 @@
+{
+  "type": "listen-along",
+  "title": "müssen",
+  "presentation": "card",
+  "defaultOpen": true,
+  "content": {
+    "instructions": "“müssen” says what you have to do. It is a modal verb: the second verb goes to the end in the infinitive. “Ich muss um sechs aufstehen.” “müssen” changes its vowel in the singular, like “können”. “nicht müssen” means \"do not have to\", not \"must not\". Examples: Ich muss um sechs aufstehen. Wir müssen heute im Labor sein. Listen to the forms, or click a row to hear it.",
+    "audio": {
+      "src": "audio/lo-07-tagesablauf-arbeit-studium/u7_g-muessen.mp3",
+      "label": "Listen to müssen"
+    },
+    "caption": "müssen",
+    "headings": ["Pronoun", "müssen"],
+    "rows": [
+      {
+        "cells": ["ich", "muss"],
+        "start": 0.0
+      },
+      {
+        "cells": ["du", "musst"],
+        "start": 0.85
+      },
+      {
+        "cells": ["er / sie / es", "muss"],
+        "start": 1.51
+      },
+      {
+        "cells": ["wir", "müssen"],
+        "start": 2.16
+      },
+      {
+        "cells": ["ihr", "müsst"],
+        "start": 2.98
+      },
+      {
+        "cells": ["sie / Sie", "müssen"],
+        "start": 3.72
+      }
+    ],
+    "end": 4.71
+  }
+}
