@@ -44,7 +44,12 @@
             "<strong>Frau Keller:</strong> Würden Sie lieber mit dem Zug oder mit dem Auto fahren? <em>Would you prefer to go by train or by car?</em>",
             "<strong>Herr Vogel:</strong> Ich würde den Zug nehmen. Das ist entspannter. <em>I would take the train. It is more relaxing.</em>",
             "<strong>Frau Keller:</strong> Gut, dann buche ich die Fahrkarten. <em>Good, then I will book the tickets.</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-10-urlaubsplanung/dialogues/11-die-konferenzreise.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>Würden Sie lieber …?</strong> – Would you prefer to …? (polite)</li><li><strong>Dann hätten wir Zeit.</strong> – Then we would have time.</li><li><strong>entspannter</strong> – more relaxing</li></ul>"
