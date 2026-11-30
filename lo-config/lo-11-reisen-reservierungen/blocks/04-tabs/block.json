@@ -19,7 +19,12 @@
             "<strong>Marco:</strong> Danke. Fährst du auch bis München? <em>Thanks. Are you also going as far as Munich?</em>",
             "<strong>Sophie:</strong> Nein, ich steige in Nürnberg aus. <em>No, I get off in Nuremberg.</em>",
             "<strong>Marco:</strong> Dann haben wir noch eine Stunde. <em>Then we still have an hour.</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-11-reisen-reservierungen/dialogues/04-im-zug.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>Ist hier noch frei?</strong> – Is this seat free?</li><li><strong>bis München</strong> – as far as Munich</li><li><strong>aussteigen → ich steige aus</strong> – to get off</li></ul>"
