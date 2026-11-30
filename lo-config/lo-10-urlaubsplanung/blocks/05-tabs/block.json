@@ -45,7 +45,12 @@
             "<strong>Lukas:</strong> Ich würde lieber ein Apartment nehmen. <em>I would rather take an apartment.</em>",
             "<strong>Daniel:</strong> Mit Küche? Dann können wir selbst kochen. <em>With a kitchen? Then we can cook ourselves.</em>",
             "<strong>Lukas:</strong> Genau. Das ist billiger und besser. <em>Exactly. That is cheaper and better.</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-10-urlaubsplanung/dialogues/08-online-vergleichen.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>teurer als / billiger</strong> – more expensive than / cheaper</li><li><strong>näher am Strand</strong> – closer to the beach</li><li><strong>selbst kochen</strong> – to cook for oneself</li></ul>"

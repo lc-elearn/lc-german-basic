@@ -19,7 +19,12 @@
             "<strong>Daniel:</strong> Wir könnten nach Prag fahren. <em>We could go to Prague.</em>",
             "<strong>Anna Becker:</strong> Das wäre toll! Hättest du im Mai Zeit? <em>That would be great! Would you have time in May?</em>",
             "<strong>Daniel:</strong> Ja, ich hätte vom 10. bis zum 17. Mai frei. <em>Yes, I would have the 10th to the 17th of May off.</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-10-urlaubsplanung/dialogues/10-wuensche.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>Ich würde gern …</strong> – I would like to …</li><li><strong>Wir könnten …</strong> – We could …</li><li><strong>Das wäre toll!</strong> – That would be great!</li></ul>"
