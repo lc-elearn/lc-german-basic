@@ -19,7 +19,12 @@
             "<strong>Alex:</strong> Und im Juli? <em>And in July?</em>",
             "<strong>Lena:</strong> Im Juli ist es heißer, oft über dreißig Grad. <em>In July it is hotter, often over thirty degrees.</em>",
             "<strong>Alex:</strong> Dann fahre ich lieber im Mai. <em>Then I would rather go in May.</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-10-urlaubsplanung/dialogues/04-bei-der-planung.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>Wie ist das Wetter?</strong> – What is the weather like?</li><li><strong>Es regnet.</strong> – It is raining.</li><li><strong>über dreißig Grad</strong> – over thirty degrees</li></ul>"
