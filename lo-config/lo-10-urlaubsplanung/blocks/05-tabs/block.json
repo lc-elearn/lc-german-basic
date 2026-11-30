@@ -20,7 +20,12 @@
             "<strong>Frau Schneider:</strong> Mit Frühstück, bitte. Was kostet das? <em>With breakfast, please. What does that cost?</em>",
             "<strong>Herr Braun:</strong> Neunzig Euro pro Nacht, mit Frühstück. <em>Ninety euros a night, with breakfast.</em>",
             "<strong>Frau Schneider:</strong> Gut. Dann reservieren Sie bitte auf den Namen Schneider. <em>Good. Then please reserve it in the name of Schneider.</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-10-urlaubsplanung/dialogues/07-hotelbuchung.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>das Doppelzimmer</strong> – double room</li><li><strong>pro Nacht</strong> – per night</li><li><strong>mit / ohne Frühstück</strong> – with / without breakfast</li></ul>"
