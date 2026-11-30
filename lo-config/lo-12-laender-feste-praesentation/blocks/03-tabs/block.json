@@ -21,7 +21,12 @@
             "<strong>Marco:</strong> Sehr gut. Die Stadt ist groß, aber sehr grün. <em>Very much. The city is big, but very green.</em>",
             "<strong>Frau Keller:</strong> Dann sollten Sie auch Leipzig besuchen. <em>Then you should visit Leipzig too.</em>",
             "<strong>Marco:</strong> Das ist eine gute Idee! <em>That is a good idea!</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-12-laender-feste-praesentation/dialogues/01-im-seminar.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>Wie hat sie Ihnen gefallen?</strong> – How did you like it? (gefallen + dative)</li><li><strong>groß, aber grün</strong> – big, but green</li><li><strong>Das ist eine gute Idee.</strong> – That is a good idea.</li></ul>"
@@ -42,7 +47,12 @@
             "<strong>Peter Lange:</strong> Und die Tomate? <em>And the tomato?</em>",
             "<strong>Katrin Huber:</strong> In Österreich sagt man Paradeiser. <em>In Austria they say Paradeiser.</em>",
             "<strong>Peter Lange:</strong> Interessant! Man lernt nie aus. <em>Interesting! You never stop learning.</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-12-laender-feste-praesentation/dialogues/02-am-stammtisch.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>man sagt</strong> – one says, people say</li><li><strong>die Semmel / das Brötli</strong> – bread roll (Austria / Switzerland)</li><li><strong>Man lernt nie aus.</strong> – You never stop learning.</li></ul>"

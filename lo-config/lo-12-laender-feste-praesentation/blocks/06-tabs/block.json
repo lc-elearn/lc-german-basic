@@ -19,7 +19,12 @@
             "<strong>Marco:</strong> Bologna hat eine der ältesten Universitäten Europas. Sie ist über neunhundert Jahre alt. <em>Bologna has one of the oldest universities in Europe. It is over nine hundred years old.</em>",
             "<strong>Marco:</strong> Das war meine Präsentation. Vielen Dank für Ihre Aufmerksamkeit. <em>That was my presentation. Thank you for your attention.</em>",
             "<strong>Frau Keller:</strong> Vielen Dank, Herr Rossi. Gibt es Fragen? <em>Thank you very much, Mr Rossi. Are there any questions?</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-12-laender-feste-praesentation/dialogues/11-die-praesentation.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>Ich möchte über … sprechen.</strong> – I would like to talk about …</li><li><strong>zuerst, dann, zum Schluss</strong> – first, then, finally</li><li><strong>Vielen Dank für Ihre Aufmerksamkeit.</strong> – Thank you for your attention.</li></ul>"
