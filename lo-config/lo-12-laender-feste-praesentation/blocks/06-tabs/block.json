@@ -45,7 +45,12 @@
             "<strong>Marco:</strong> Ein bisschen. Aber du hast deutlich gesprochen. <em>A little. But you spoke clearly.</em>",
             "<strong>Anna Becker:</strong> Danke! Nächstes Mal spreche ich langsamer. <em>Thanks! Next time I will speak more slowly.</em>",
             "<strong>Marco:</strong> Das war schon sehr gut. <em>That was already very good.</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-12-laender-feste-praesentation/dialogues/12-feedback.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>zu schnell</strong> – too fast</li><li><strong>deutlich</strong> – clearly</li><li><strong>Nächstes Mal …</strong> – Next time …</li></ul>"
