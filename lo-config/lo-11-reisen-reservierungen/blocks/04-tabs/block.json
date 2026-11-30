@@ -40,7 +40,12 @@
             "<strong>Frau Keller:</strong> Am Gang, bitte. <em>On the aisle, please.</em>",
             "<strong>Frau Weber:</strong> Hier ist Ihre Bordkarte. Der Flug geht von Gate B12, Boarding ist um zehn Uhr fünfzehn. <em>Here is your boarding pass. The flight leaves from gate B12, boarding is at 10:15.</em>",
             "<strong>Frau Keller:</strong> Vielen Dank. <em>Thank you very much.</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-11-reisen-reservierungen/dialogues/05-am-flughafen.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>die Bordkarte</strong> – boarding pass</li><li><strong>am Gang sitzen</strong> – to sit on the aisle</li><li><strong>das Gepäck</strong> – luggage</li></ul>"
