@@ -46,7 +46,12 @@
             "<strong>Anna Becker:</strong> Schön! Ich möchte in die Berge, vielleicht nach Österreich. <em>Lovely! I want to go to the mountains, maybe to Austria.</em>",
             "<strong>Marco:</strong> Das wäre auch schön. Fährst du allein? <em>That would be nice too. Are you going alone?</em>",
             "<strong>Anna Becker:</strong> Nein, mit zwei Freundinnen. <em>No, with two friends.</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-10-urlaubsplanung/dialogues/03-im-studentenclub.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>Ich würde gern fahren.</strong> – I would like to go.</li><li><strong>Das wäre schön.</strong> – That would be nice.</li><li><strong>vielleicht</strong> – perhaps</li></ul>"
