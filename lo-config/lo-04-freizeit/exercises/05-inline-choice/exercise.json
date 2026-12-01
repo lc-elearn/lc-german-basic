@@ -4,7 +4,9 @@
   "content": {
     "instructions": "Choose the correct form for each sentence.",
     "items": [
-      { "text": "Ich mag Tee, Kaffee und Saft. Tee trinke ich [gern|lieber|*am liebsten]." },
+      {
+        "text": "Kaffee trinke ich gern, Saft lieber, aber Tee trinke ich [gern|lieber|*am liebsten]."
+      },
       { "text": "Ich fahre [gern|*lieber|am liebsten] mit dem Fahrrad als mit dem Bus." },
       { "text": "Im Sommer [*schwimme ich|ich schwimme|schwimmt ich] gern im See." },
       { "text": "Wir kaufen am Samstag [*ein|um|bei]." },
