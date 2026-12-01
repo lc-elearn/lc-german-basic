@@ -19,7 +19,12 @@
             "<strong>Alex:</strong> Und im Juli? <em>And in July?</em>",
             "<strong>Lena:</strong> Im Juli ist es heißer, oft über dreißig Grad. <em>In July it is hotter, often over thirty degrees.</em>",
             "<strong>Alex:</strong> Dann fahre ich lieber im Mai. <em>Then I would rather go in May.</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-10-urlaubsplanung/dialogues/04-bei-der-planung.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>Wie ist das Wetter?</strong> – What is the weather like?</li><li><strong>Es regnet.</strong> – It is raining.</li><li><strong>über dreißig Grad</strong> – over thirty degrees</li></ul>"
@@ -39,7 +44,12 @@
             "<strong>Herr Vogel:</strong> Und die Temperatur? <em>And the temperature?</em>",
             "<strong>Frau Weber:</strong> Am Samstag sind es zwanzig Grad, am Sonntag nur fünfzehn. <em>On Saturday it is twenty degrees, on Sunday only fifteen.</em>",
             "<strong>Herr Vogel:</strong> Dann wandere ich am Samstag. Danke! <em>Then I will hike on Saturday. Thank you!</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-10-urlaubsplanung/dialogues/05-am-telefon.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>Wie wird das Wetter?</strong> – What will the weather be like?</li><li><strong>Es wird sonnig.</strong> – It will be sunny.</li><li><strong>Grad</strong> – degrees (Celsius)</li></ul>"

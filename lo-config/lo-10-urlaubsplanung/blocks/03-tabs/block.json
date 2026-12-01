@@ -21,7 +21,12 @@
             "<strong>Frau Weber:</strong> Wie wäre es mit Portugal? Dort ist es im Juli warm, aber nicht zu heiß. <em>How about Portugal? It is warm there in July, but not too hot.</em>",
             "<strong>Frau Keller:</strong> Das klingt gut. Was kostet ein Flug? <em>That sounds good. What does a flight cost?</em>",
             "<strong>Frau Weber:</strong> Ab dreihundert Euro. Ich schaue gleich nach. <em>From three hundred euros. I will look it up straight away.</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-10-urlaubsplanung/dialogues/01-im-reisebuero.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>das Reiseziel</strong> – destination</li><li><strong>ans Meer / in die Berge</strong> – to the sea / to the mountains</li><li><strong>Wie wäre es mit …?</strong> – How about …?</li></ul>"
@@ -41,7 +46,12 @@
             "<strong>Anna Becker:</strong> Schön! Ich möchte in die Berge, vielleicht nach Österreich. <em>Lovely! I want to go to the mountains, maybe to Austria.</em>",
             "<strong>Marco:</strong> Das wäre auch schön. Fährst du allein? <em>That would be nice too. Are you going alone?</em>",
             "<strong>Anna Becker:</strong> Nein, mit zwei Freundinnen. <em>No, with two friends.</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-10-urlaubsplanung/dialogues/03-im-studentenclub.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>Ich würde gern fahren.</strong> – I would like to go.</li><li><strong>Das wäre schön.</strong> – That would be nice.</li><li><strong>vielleicht</strong> – perhaps</li></ul>"
