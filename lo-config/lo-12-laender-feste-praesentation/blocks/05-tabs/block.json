@@ -19,7 +19,12 @@
             "<strong>Frau Keller:</strong> Und was essen Sie dort? <em>And what do you eat there?</em>",
             "<strong>Marco:</strong> Es gibt immer Tortellini in Brühe. Das gehört zu Weihnachten. <em>There are always tortellini in broth. That is part of Christmas.</em>",
             "<strong>Frau Keller:</strong> Das klingt sehr schön. Bei uns gibt es am Heiligabend oft Kartoffelsalat und Würstchen. <em>That sounds lovely. With us it is often potato salad and sausages on Christmas Eve.</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-12-laender-feste-praesentation/dialogues/07-weihnachten.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>am besten</strong> – best of all</li><li><strong>der Heiligabend</strong> – Christmas Eve</li><li><strong>Das gehört dazu.</strong> – That is part of it.</li></ul>"
@@ -40,7 +45,12 @@
             "<strong>Alex:</strong> Ich fahre zurück nach Cambridge. Ich habe dort eine neue Stelle bekommen. <em>I am going back to Cambridge. I have got a new job there.</em>",
             "<strong>Lena:</strong> Das ist eine tolle Nachricht! Viel Erfolg! <em>That is great news! Good luck!</em>",
             "<strong>Alex:</strong> Danke, das ist sehr lieb von dir. <em>Thank you, that is very kind of you.</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-12-laender-feste-praesentation/dialogues/09-nach-der-abschlussfeier.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>Herzlichen Glückwunsch!</strong> – Congratulations!</li><li><strong>der Abschluss</strong> – degree</li><li><strong>Viel Erfolg!</strong> – Good luck!</li></ul>"
