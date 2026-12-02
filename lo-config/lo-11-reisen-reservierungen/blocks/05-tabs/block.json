@@ -20,7 +20,12 @@
             "<strong>Herr Braun:</strong> Ja, Zimmer 214 im zweiten Stock. Hier ist Ihr Schlüssel. <em>Yes, room 214 on the second floor. Here is your key.</em>",
             "<strong>Frau Schneider:</strong> Wann gibt es Frühstück? <em>When is breakfast?</em>",
             "<strong>Herr Braun:</strong> Von sieben bis zehn Uhr im Erdgeschoss. <em>From seven to ten on the ground floor.</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-11-reisen-reservierungen/dialogues/07-im-hotel.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>Auf welchen Namen?</strong> – In what name?</li><li><strong>der Schlüssel</strong> – key</li><li><strong>im Erdgeschoss</strong> – on the ground floor</li></ul>"
@@ -40,7 +45,12 @@
             "<strong>Daniel:</strong> Im Erdgeschoss, neben dem Aufenthaltsraum. <em>On the ground floor, next to the common room.</em>",
             "<strong>Elif:</strong> Und wann müssen wir morgen abreisen? <em>And when do we have to leave tomorrow?</em>",
             "<strong>Daniel:</strong> Bis zehn Uhr. Dann geben wir den Schlüssel an der Rezeption ab. <em>By ten. Then we hand in the key at reception.</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-11-reisen-reservierungen/dialogues/09-in-der-jugendherberge.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>das Mehrbettzimmer</strong> – dormitory</li><li><strong>der Aufenthaltsraum</strong> – common room</li><li><strong>abreisen → wir reisen ab</strong> – to leave (on a trip)</li></ul>"

@@ -19,7 +19,12 @@
             "<strong>Herr Vogel:</strong> Mir auch. Aber die alten Skulpturen finde ich noch interessanter. <em>Me too. But I find the old sculptures even more interesting.</em>",
             "<strong>Frau Schneider:</strong> Das sehe ich anders. Ich mag moderne Kunst lieber. <em>I see that differently. I prefer modern art.</em>",
             "<strong>Herr Vogel:</strong> Dann gehen wir noch in den nächsten Saal. <em>Then let us go into the next room.</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-12-laender-feste-praesentation/dialogues/04-im-museum.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>Mir gefallen die Bilder.</strong> – I like the pictures. (the pictures are pleasing to me)</li><li><strong>Das sehe ich anders.</strong> – I see that differently.</li><li><strong>besonders</strong> – particularly</li></ul>"
@@ -40,7 +45,12 @@
             "<strong>Elif:</strong> In die blaue Tonne. Der Biomüll kommt in die braune Tonne. <em>Into the blue bin. The organic waste goes into the brown bin.</em>",
             "<strong>Daniel:</strong> Mülltrennung ist hier sehr wichtig. <em>Sorting rubbish is very important here.</em>",
             "<strong>Elif:</strong> Ja, und für Pfandflaschen bekommst du Geld zurück. <em>Yes, and you get money back for deposit bottles.</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-12-laender-feste-praesentation/dialogues/05-in-der-wg.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>die Mülltrennung</strong> – sorting rubbish</li><li><strong>der gelbe Sack</strong> – yellow bag (packaging)</li><li><strong>die Pfandflasche</strong> – deposit bottle</li></ul>"
