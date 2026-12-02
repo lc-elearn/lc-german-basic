@@ -21,7 +21,12 @@
             "<strong>Herr Vogel:</strong> Hin und zurück, zweite Klasse. Ich fahre am Freitagmorgen und komme am Sonntag zurück. <em>Return, second class. I leave on Friday morning and come back on Sunday.</em>",
             "<strong>Frau Weber:</strong> Das macht neunundachtzig Euro. Möchten Sie einen Sitzplatz reservieren? <em>That is €89. Would you like to reserve a seat?</em>",
             "<strong>Herr Vogel:</strong> Ja, bitte, am Fenster. <em>Yes, please, by the window.</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-11-reisen-reservierungen/dialogues/01-am-schalter.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>einfach / hin und zurück</strong> – single / return</li><li><strong>zweite Klasse</strong> – second class</li><li><strong>einen Sitzplatz reservieren</strong> – to reserve a seat</li></ul>"
@@ -42,7 +47,12 @@
             "<strong>Anna Becker:</strong> Zwei. Dann drückst du hier und bezahlst mit Karte. <em>Two. Then you press here and pay by card.</em>",
             "<strong>Lukas:</strong> Fertig! Wo ist das Gleis? <em>Done! Where is the platform?</em>",
             "<strong>Anna Becker:</strong> Auf der Fahrkarte steht Gleis 4. <em>The ticket says platform 4.</em>"
-          ]
+          ],
+          "image": {
+            "kind": "portrait",
+            "src": "images/lo-11-reisen-reservierungen/dialogues/02-am-automaten.webp",
+            "alt": ""
+          }
         },
         "text": [
           "<ul><li><strong>der Automat</strong> – ticket machine</li><li><strong>Wähle zuerst das Ziel.</strong> – Choose the destination first. (du imperative)</li><li><strong>das Gleis</strong> – platform, track</li></ul>"
