@@ -18,25 +18,25 @@
       },
       {
         "cells": ["du", "weißt"],
-        "start": 0.77
+        "start": 2.11
       },
       {
         "cells": ["er / sie / es", "weiß"],
-        "start": 1.39
+        "start": 5.02
       },
       {
         "cells": ["wir", "wissen"],
-        "start": 2.05
+        "start": 7.87
       },
       {
         "cells": ["ihr", "wisst"],
-        "start": 2.66
+        "start": 10.77
       },
       {
         "cells": ["sie / Sie", "wissen"],
-        "start": 3.43
+        "start": 13.57
       }
     ],
-    "end": 4.55
+    "end": 16.14
   }
 }

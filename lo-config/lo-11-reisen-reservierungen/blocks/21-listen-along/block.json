@@ -18,37 +18,37 @@
       },
       {
         "cells": ["du", "dich", "dir"],
-        "start": 0.7
+        "start": 1.77
       },
       {
         "cells": ["er", "ihn", "ihm"],
-        "start": 1.22
+        "start": 4.25
       },
       {
         "cells": ["sie", "sie", "ihr"],
-        "start": 1.66
+        "start": 6.73
       },
       {
         "cells": ["es", "es", "ihm"],
-        "start": 2.17
+        "start": 9.18
       },
       {
         "cells": ["wir", "uns", "uns"],
-        "start": 2.63
+        "start": 11.61
       },
       {
         "cells": ["ihr", "euch", "euch"],
-        "start": 3.24
+        "start": 14.15
       },
       {
         "cells": ["sie", "sie", "ihnen"],
-        "start": 3.78
+        "start": 16.65
       },
       {
         "cells": ["Sie", "Sie", "Ihnen"],
-        "start": 4.42
+        "start": 19.24
       }
     ],
-    "end": 5.2
+    "end": 21.74
   }
 }
