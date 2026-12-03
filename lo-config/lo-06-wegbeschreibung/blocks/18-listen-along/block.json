@@ -1,0 +1,42 @@
+{
+  "type": "listen-along",
+  "title": "können: can, to be able to",
+  "presentation": "card",
+  "defaultOpen": true,
+  "content": {
+    "instructions": "“können” is a modal verb. The second verb goes to the end in the infinitive: “Können Sie mir helfen?” “Ich kann bezahlen.” “ich” and “er/sie/es” have the same form, and the vowel changes. Examples: Können Sie mir helfen? Ich kann Sie leider nicht verstehen. Listen to the forms, or click a row to hear it.",
+    "audio": {
+      "src": "audio/lo-06-wegbeschreibung/u6_g-koennen.mp3",
+      "label": "Listen to können"
+    },
+    "caption": "können",
+    "headings": ["Pronoun", "können"],
+    "rows": [
+      {
+        "cells": ["ich", "kann"],
+        "start": 0.0
+      },
+      {
+        "cells": ["du", "kannst"],
+        "start": 2.54
+      },
+      {
+        "cells": ["er / sie / es", "kann"],
+        "start": 5.22
+      },
+      {
+        "cells": ["wir", "können"],
+        "start": 7.67
+      },
+      {
+        "cells": ["ihr", "könnt"],
+        "start": 10.29
+      },
+      {
+        "cells": ["sie / Sie", "können"],
+        "start": 12.92
+      }
+    ],
+    "end": 14.06
+  }
+}
