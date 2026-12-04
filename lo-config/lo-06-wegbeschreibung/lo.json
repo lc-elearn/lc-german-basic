@@ -34,7 +34,14 @@
     {
       "id": "grammar",
       "label": "Grammar",
-      "blocks": ["16-intro", "17-grammar", "18-grammar", "19-grammar", "20-grammar", "21-grammar"]
+      "blocks": [
+        "16-intro",
+        "17-grammar",
+        "18-listen-along",
+        "19-grammar",
+        "20-grammar",
+        "21-grammar"
+      ]
     },
     {
       "id": "culture",
