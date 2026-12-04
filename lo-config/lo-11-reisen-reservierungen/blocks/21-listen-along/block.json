@@ -1,0 +1,54 @@
+{
+  "type": "listen-along",
+  "title": "The dative pronouns: mir, dir, ihm, ihr",
+  "presentation": "card",
+  "defaultOpen": true,
+  "content": {
+    "instructions": "Many verbs take a person in the dative: “helfen, danken, gefallen, schmecken, gehören”, and verbs of giving and telling: “geben, schicken, sagen”. The dative pronouns differ from the accusative ones (“mich, dich, ihn, sie, es”). Examples: Können Sie mir helfen? Ich schicke Ihnen eine E-Mail. Das Zimmer gefällt uns. Listen to the forms, or click a row to hear it.",
+    "audio": {
+      "src": "audio/lo-11-reisen-reservierungen/u11_g-dativ.mp3",
+      "label": "Listen to the dative pronouns"
+    },
+    "caption": "Pronouns",
+    "headings": ["Nominative", "Accusative", "Dative"],
+    "rows": [
+      {
+        "cells": ["ich", "mich", "mir"],
+        "start": 0.0
+      },
+      {
+        "cells": ["du", "dich", "dir"],
+        "start": 1.77
+      },
+      {
+        "cells": ["er", "ihn", "ihm"],
+        "start": 4.25
+      },
+      {
+        "cells": ["sie", "sie", "ihr"],
+        "start": 6.73
+      },
+      {
+        "cells": ["es", "es", "ihm"],
+        "start": 9.18
+      },
+      {
+        "cells": ["wir", "uns", "uns"],
+        "start": 11.61
+      },
+      {
+        "cells": ["ihr", "euch", "euch"],
+        "start": 14.15
+      },
+      {
+        "cells": ["sie", "sie", "ihnen"],
+        "start": 16.65
+      },
+      {
+        "cells": ["Sie", "Sie", "Ihnen"],
+        "start": 19.24
+      }
+    ],
+    "end": 21.74
+  }
+}
