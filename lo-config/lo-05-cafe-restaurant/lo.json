@@ -35,7 +35,14 @@
     {
       "id": "grammar",
       "label": "Grammar",
-      "blocks": ["16-intro", "17-grammar", "18-grammar", "19-grammar", "20-grammar", "21-grammar"]
+      "blocks": [
+        "16-intro",
+        "17-grammar",
+        "18-listen-along",
+        "19-grammar",
+        "20-grammar",
+        "21-grammar"
+      ]
     },
     {
       "id": "exercises",
@@ -45,8 +52,7 @@
         "01-flashcards",
         "02-inline-choice",
         "04-inline-gap",
-        "05-word-order",
-        "06-phrase-reorder",
+        "05-drag-fill-gaps",
         "07-dictation"
       ]
     }
