@@ -9,9 +9,137 @@
       {
         "label": "Alphabet",
         "instructions": "Listen to the letter names, then to a name being spelled aloud. Practise spelling your own name.",
+        "listenAlong": {
+          "audio": {
+            "src": "audio/lo-01-erster-kontakt/u1_p-alphabet.mp3",
+            "label": "Listen to the alphabet"
+          },
+          "caption": "The German alphabet (approximate English-style spelling of each letter name)",
+          "headings": ["Letter", "Name"],
+          "rows": [
+            {
+              "cells": ["A", "ah"],
+              "start": 0.0
+            },
+            {
+              "cells": ["B", "beh"],
+              "start": 2.08
+            },
+            {
+              "cells": ["C", "tseh"],
+              "start": 4.71
+            },
+            {
+              "cells": ["D", "deh"],
+              "start": 6.74
+            },
+            {
+              "cells": ["E", "eh"],
+              "start": 9.16
+            },
+            {
+              "cells": ["F", "eff"],
+              "start": 11.59
+            },
+            {
+              "cells": ["G", "geh"],
+              "start": 13.83
+            },
+            {
+              "cells": ["H", "hah"],
+              "start": 16.32
+            },
+            {
+              "cells": ["I", "ee"],
+              "start": 18.27
+            },
+            {
+              "cells": ["J", "yot"],
+              "start": 20.56
+            },
+            {
+              "cells": ["K", "kah"],
+              "start": 23.36
+            },
+            {
+              "cells": ["L", "ell"],
+              "start": 25.45
+            },
+            {
+              "cells": ["M", "emm"],
+              "start": 27.48
+            },
+            {
+              "cells": ["N", "enn"],
+              "start": 30.04
+            },
+            {
+              "cells": ["O", "oh"],
+              "start": 32.13
+            },
+            {
+              "cells": ["P", "peh"],
+              "start": 34.14
+            },
+            {
+              "cells": ["Q", "koo"],
+              "start": 36.26
+            },
+            {
+              "cells": ["R", "err"],
+              "start": 38.31
+            },
+            {
+              "cells": ["S", "ess"],
+              "start": 40.36
+            },
+            {
+              "cells": ["T", "teh"],
+              "start": 42.45
+            },
+            {
+              "cells": ["U", "oo"],
+              "start": 45.01
+            },
+            {
+              "cells": ["V", "fow"],
+              "start": 47.19
+            },
+            {
+              "cells": ["W", "veh"],
+              "start": 49.33
+            },
+            {
+              "cells": ["X", "iks"],
+              "start": 51.42
+            },
+            {
+              "cells": ["Y", "ÜP-si-lon"],
+              "start": 53.58
+            },
+            {
+              "cells": ["Z", "tset"],
+              "start": 56.07
+            },
+            {
+              "cells": ["Ä", "eh (Umlaut)"],
+              "start": 59.55
+            },
+            {
+              "cells": ["Ö", "ö (Umlaut)"],
+              "start": 61.64
+            },
+            {
+              "cells": ["Ü", "ü (Umlaut)"],
+              "start": 64.05
+            },
+            {
+              "cells": ["ß", "ess-tset (Eszett)"],
+              "start": 66.38
+            }
+          ]
+        },
         "text": [
-          "<span data-audio-player=\"audio/lo-01-erster-kontakt/u1_p-alphabet.mp3\" data-audio-label=\"Listen to the alphabet\"></span>",
-          "<table><caption>The German alphabet (approximate English-style spelling of each letter name)</caption><thead><tr><th>Letter</th><th>Name</th></tr></thead><tbody><tr><th>A</th><td>ah</td></tr><tr><th>B</th><td>beh</td></tr><tr><th>C</th><td>tseh</td></tr><tr><th>D</th><td>deh</td></tr><tr><th>E</th><td>eh</td></tr><tr><th>F</th><td>eff</td></tr><tr><th>G</th><td>geh</td></tr><tr><th>H</th><td>hah</td></tr><tr><th>I</th><td>ee</td></tr><tr><th>J</th><td>yot</td></tr><tr><th>K</th><td>kah</td></tr><tr><th>L</th><td>ell</td></tr><tr><th>M</th><td>emm</td></tr><tr><th>N</th><td>enn</td></tr><tr><th>O</th><td>oh</td></tr><tr><th>P</th><td>peh</td></tr><tr><th>Q</th><td>koo</td></tr><tr><th>R</th><td>err</td></tr><tr><th>S</th><td>ess</td></tr><tr><th>T</th><td>teh</td></tr><tr><th>U</th><td>oo</td></tr><tr><th>V</th><td>fow</td></tr><tr><th>W</th><td>veh</td></tr><tr><th>X</th><td>iks</td></tr><tr><th>Y</th><td>ÜP-si-lon</td></tr><tr><th>Z</th><td>tset</td></tr><tr><th>Ä</th><td>eh (Umlaut)</td></tr><tr><th>Ö</th><td>ö (Umlaut)</td></tr><tr><th>Ü</th><td>ü (Umlaut)</td></tr><tr><th>ß</th><td>ess-tset (Eszett)</td></tr></tbody></table>",
           "<span data-audio-player=\"audio/lo-01-erster-kontakt/u1_p-spell-schneider.mp3\" data-audio-label=\"Listen: spelling the name Schneider\"></span>",
           "Y is called <em>Üpsilon</em>. <a class=\"modal-link\" href=\"#content\" data-modal-target=\"eszett\">What is ß?</a>"
         ]
