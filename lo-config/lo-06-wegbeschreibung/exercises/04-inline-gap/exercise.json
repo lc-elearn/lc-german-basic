@@ -2,7 +2,7 @@
   "type": "inline-gap",
   "title": "The imperative",
   "content": {
-    "instructions": "Type the imperative. The infinitive is shown as a hint.",
+    "instructions": "Type the imperative. The infinitive is shown as a hint. Press Enter to jump to the next gap.",
     "items": [
       {
         "text": "[Gehen::gehen] Sie hier rechts."

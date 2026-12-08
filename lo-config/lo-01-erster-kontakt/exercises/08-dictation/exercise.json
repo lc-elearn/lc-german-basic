@@ -2,7 +2,7 @@
   "type": "dictation",
   "title": "Dictation: numbers and names",
   "content": {
-    "instructions": "Listen. Write the numbers in words, and the spelled names as words.",
+    "instructions": "**Play** the audio. Write the numbers in words, and the spelled names as words.",
     "columns": {
       "prompt": "Item",
       "answer": "What you write"

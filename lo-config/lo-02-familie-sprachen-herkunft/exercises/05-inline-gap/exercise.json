@@ -2,7 +2,7 @@
   "type": "inline-gap",
   "title": "Complete the sentences",
   "content": {
-    "instructions": "Type the missing word. A hint is shown in the gap.",
+    "instructions": "Type the missing word. A hint is shown in the gap. Press Enter to jump to the next gap.",
     "items": [
       {
         "text": "Das ist [mein::my] Bruder und das ist [meine::my] Schwester."

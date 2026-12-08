@@ -2,7 +2,7 @@
   "type": "inline-gap",
   "title": "Adjective endings",
   "content": {
-    "instructions": "Type the adjective with the correct ending. The basic form is shown in the gap.",
+    "instructions": "Type the adjective with the correct ending. The basic form is shown in the gap. Press Enter to jump to the next gap.",
     "items": [
       {
         "text": "Ich suche einen [kleinen::klein] Tisch."

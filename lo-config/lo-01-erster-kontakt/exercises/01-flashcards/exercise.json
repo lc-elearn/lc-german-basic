@@ -2,7 +2,7 @@
   "type": "flashcards",
   "title": "Flashcards: greetings",
   "content": {
-    "instructions": "Flip each card, listen and say the phrase aloud. Mark the ones you know.",
+    "instructions": "Read the card, then **Tap to flip** it over (or click it). Listen and say the phrase aloud.",
     "cards": [
       {
         "target": "Guten Morgen!",

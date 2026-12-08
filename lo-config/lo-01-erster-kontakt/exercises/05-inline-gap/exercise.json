@@ -2,7 +2,7 @@
   "type": "inline-gap",
   "title": "Complete the conversation",
   "content": {
-    "instructions": "Complete each gap with the correct verb form or pronoun. A cue is shown in the gap.",
+    "instructions": "Complete each gap with the correct verb form or pronoun. A cue is shown in the gap. Press Enter to jump to the next gap.",
     "items": [
       {
         "text": "– Woher [kommen::kommen] Sie, Frau Keller? – Ich [komme::kommen] aus Leipzig."

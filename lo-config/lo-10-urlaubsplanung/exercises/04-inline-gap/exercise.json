@@ -2,7 +2,7 @@
   "type": "inline-gap",
   "title": "Comparing",
   "content": {
-    "instructions": "Type the comparative. The basic form is shown as a hint.",
+    "instructions": "Type the comparative. The basic form is shown as a hint. Press Enter to jump to the next gap.",
     "items": [
       {
         "text": "Wien ist [wärmer::warm] als Berlin."

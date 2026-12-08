@@ -2,7 +2,7 @@
   "type": "inline-gap",
   "title": "Telling the time",
   "content": {
-    "instructions": "Complete the time. Type the missing word.",
+    "instructions": "Complete the time. Type the missing word. Press Enter to jump to the next gap.",
     "items": [
       {
         "text": "8:30 – Es ist [halb::] neun."

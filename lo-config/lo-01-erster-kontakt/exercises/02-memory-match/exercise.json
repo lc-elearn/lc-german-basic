@@ -2,7 +2,7 @@
   "type": "memory-match",
   "title": "Memory: landmarks and countries",
   "content": {
-    "instructions": "Turn two cards at a time. Match each picture with the country or region it belongs to.",
+    "instructions": "**Tap to flip** two cards at a time. Match each picture with the country or region it belongs to.",
     "items": [
       {
         "text": "Deutschland",
