@@ -2,7 +2,7 @@
   "type": "flashcards",
   "title": "Flashcards: places and directions",
   "content": {
-    "instructions": "Flip each card, listen and say the word aloud. Mark the ones you know.",
+    "instructions": "Read the card, then **Tap to flip** it over (or click it). Listen and say the word aloud.",
     "cards": [
       {
         "target": "die Post",

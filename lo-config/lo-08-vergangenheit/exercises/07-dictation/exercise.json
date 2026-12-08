@@ -2,7 +2,7 @@
   "type": "dictation",
   "title": "Dictation: sentences",
   "content": {
-    "instructions": "Listen and type the sentence. Punctuation is not marked, but umlauts are.",
+    "instructions": "**Play** the audio, then type the sentence. Punctuation is not marked, but umlauts are.",
     "columns": {
       "prompt": "Sentence",
       "answer": "What you hear"
