@@ -2,7 +2,7 @@
   "type": "inline-gap",
   "title": "ein, kein and es gibt",
   "content": {
-    "instructions": "Type the missing word. The basic form is shown as a hint.",
+    "instructions": "Type the missing word. The basic form is shown as a hint. Press Enter to jump to the next gap.",
     "items": [
       {
         "text": "Ich nehme [einen::ein] Tee."

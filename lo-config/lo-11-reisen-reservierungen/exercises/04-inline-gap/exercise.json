@@ -2,7 +2,7 @@
   "type": "inline-gap",
   "title": "The dative pronouns",
   "content": {
-    "instructions": "Type the dative pronoun. The nominative is shown as a hint.",
+    "instructions": "Type the dative pronoun. The nominative is shown as a hint. Press Enter to jump to the next gap.",
     "items": [
       {
         "text": "Können Sie [mir::ich] helfen?"

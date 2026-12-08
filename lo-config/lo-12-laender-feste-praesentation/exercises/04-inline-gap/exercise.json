@@ -2,7 +2,7 @@
   "type": "inline-gap",
   "title": "A short presentation",
   "content": {
-    "instructions": "Complete the sentences of a short presentation. Type the missing word.",
+    "instructions": "Complete the sentences of a short presentation. Type the missing word. Press Enter to jump to the next gap.",
     "items": [
       {
         "text": "Ich möchte heute [über::] meine Heimatstadt sprechen."
