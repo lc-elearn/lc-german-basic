@@ -19,8 +19,8 @@
       },
       {
         "prompt": "Sie ___ viel Wasser trinken.",
-        "options": ["*sollten", "sollt", "solltest"],
-        "explanation": "The polite <strong>Sie</strong> takes <strong>sollten</strong>; <strong>solltest</strong> goes with du and <strong>sollt</strong> with ihr."
+        "options": ["*sollten", "solltet", "solltest"],
+        "explanation": "The polite <strong>Sie</strong> takes <strong>sollten</strong>; <strong>solltest</strong> goes with du and <strong>solltet</strong> with ihr."
       }
     ]
   },
