@@ -1,0 +1,30 @@
+{
+  "type": "radio-quiz",
+  "title": "At the doctor: choose the right answer",
+  "content": {
+    "questions": [
+      {
+        "prompt": "Ich habe ___ drei Tagen Fieber.",
+        "options": ["*seit", "bis", "nach"],
+        "explanation": "<strong>seit</strong> + dative says how long something has lasted up to now: seit drei Tagen."
+      },
+      {
+        "prompt": "Which sentence asks for an appointment?",
+        "options": [
+          "Ich möchte ein Termin.",
+          "*Ich möchte einen Termin vereinbaren.",
+          "Ich habe einen Termin möchten."
+        ],
+        "explanation": "<strong>möchte</strong> is in second position and the infinitive <strong>vereinbaren</strong> goes to the end; Termin is masculine, so <strong>einen</strong>."
+      },
+      {
+        "prompt": "Sie ___ viel Wasser trinken.",
+        "options": ["*sollten", "sollt", "solltest"],
+        "explanation": "The polite <strong>Sie</strong> takes <strong>sollten</strong>; <strong>solltest</strong> goes with du and <strong>sollt</strong> with ihr."
+      }
+    ]
+  },
+  "options": {
+    "shuffle": true
+  }
+}

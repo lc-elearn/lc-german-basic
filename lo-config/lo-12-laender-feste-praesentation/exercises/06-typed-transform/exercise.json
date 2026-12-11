@@ -1,0 +1,34 @@
+{
+  "type": "typed-transform",
+  "title": "From mögen to gefallen",
+  "content": {
+    "instructions": "Say the same opinion with <strong>gefallen</strong>. Start with the thing that is liked.",
+    "columns": {
+      "prompt": "With mögen",
+      "answer": "With gefallen"
+    },
+    "rows": [
+      {
+        "prompt": "Ich mag das Lied",
+        "answer": "Das Lied gefällt mir"
+      },
+      {
+        "prompt": "Er mag das Bild",
+        "answer": "Das Bild gefällt ihm"
+      },
+      {
+        "prompt": "Wir mögen die Stadt",
+        "answer": "Die Stadt gefällt uns"
+      },
+      {
+        "prompt": "Sie mag den Film",
+        "answer": "Der Film gefällt ihr"
+      },
+      {
+        "prompt": "Ich mag die Lieder",
+        "answer": "Die Lieder gefallen mir"
+      }
+    ],
+    "footnote": "gefallen agrees with the thing that is liked: das Lied gefällt, die Lieder gefallen."
+  }
+}
