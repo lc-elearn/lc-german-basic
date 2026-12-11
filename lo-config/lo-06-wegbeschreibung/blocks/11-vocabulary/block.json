@@ -11,7 +11,8 @@
       "lead": "Listen and repeat. Check the article of each noun. You will learn:",
       "items": [
         "presents and things to buy (<em>das Geschenk, der Schal, das Buch, die Kerze</em>);",
-        "shopping verbs (<em>suchen, finden, kaufen, schenken</em>)."
+        "shopping verbs (<em>suchen, finden, kaufen, schenken</em>);",
+        "price (<em>teuer, billig</em>)."
       ]
     },
     "topics": [
@@ -22,6 +23,10 @@
       {
         "id": "verbs",
         "heading": "Shopping verbs"
+      },
+      {
+        "id": "price",
+        "heading": "Price"
       }
     ],
     "items": [
@@ -77,7 +82,7 @@
         "term": "teuer / billig",
         "gloss": "expensive / cheap",
         "audio": "audio/lo-06-wegbeschreibung/u6_v-kauf-teuer-billig.mp3",
-        "topic": "presents"
+        "topic": "price"
       }
     ]
   }
