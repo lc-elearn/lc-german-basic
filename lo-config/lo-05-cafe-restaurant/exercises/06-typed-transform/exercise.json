@@ -1,0 +1,38 @@
+{
+  "type": "typed-transform",
+  "title": "Say no: ein to kein",
+  "content": {
+    "instructions": "Say the opposite. Change <strong>ein</strong>, <strong>eine</strong> or <strong>einen</strong> to the right form of <strong>kein</strong>.",
+    "columns": {
+      "prompt": "Positive",
+      "answer": "Negative"
+    },
+    "rows": [
+      {
+        "prompt": "Ich möchte einen Kaffee",
+        "answer": "Ich möchte keinen Kaffee"
+      },
+      {
+        "prompt": "Es gibt eine Speisekarte",
+        "answer": "Es gibt keine Speisekarte"
+      },
+      {
+        "prompt": "Das ist ein Restaurant",
+        "answer": "Das ist kein Restaurant"
+      },
+      {
+        "prompt": "Wir haben einen Tisch",
+        "answer": "Wir haben keinen Tisch"
+      },
+      {
+        "prompt": "Ich nehme ein Brötchen",
+        "answer": "Ich nehme kein Brötchen"
+      },
+      {
+        "prompt": "Es gibt eine Torte",
+        "answer": "Es gibt keine Torte"
+      }
+    ],
+    "footnote": "kein takes the same endings as ein: einen → keinen, eine → keine, ein → kein."
+  }
+}
