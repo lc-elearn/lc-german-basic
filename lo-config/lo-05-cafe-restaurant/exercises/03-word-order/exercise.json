@@ -1,0 +1,8 @@
+{
+  "type": "word-order",
+  "title": "Word order: ordering a drink",
+  "content": {
+    "instructions": "Drag or click the words into the right order to make a polite order.",
+    "words": ["Ich", "möchte", "einen", "Kaffee", "und", "ein", "Wasser,", "bitte."]
+  }
+}

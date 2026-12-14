@@ -41,7 +41,7 @@
         "text": "Wie komme ich [*zur|zum|nach] Post?"
       }
     ],
-    "footnote": "Imperative: Sie form = infinitive + Sie; du form = stem (nehmen → nimm)."
+    "footnote": "Imperative: Sie form = infinitive + Sie; du form = stem (gehen → geh), but verbs with e → i keep the vowel change (nehmen → nimm)."
   },
   "options": {
     "shuffle": true,

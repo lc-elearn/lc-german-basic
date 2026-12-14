@@ -1,0 +1,24 @@
+{
+  "type": "word-spot",
+  "title": "Spot the modal and the infinitive",
+  "content": {
+    "instructions": "Click both verbs in each sentence: the modal verb in second position and the infinitive at the end.",
+    "items": [
+      {
+        "text": "Ich [muss] heute lange [arbeiten]."
+      },
+      {
+        "text": "Du [musst] um acht Uhr im Büro [sein]."
+      },
+      {
+        "text": "Wir [müssen] morgen früh [aufstehen]."
+      },
+      {
+        "text": "Sie [kann] am Freitag nicht [kommen]."
+      },
+      {
+        "text": "Ihr [wollt] heute Abend [lernen]."
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "phrase-reorder",
+  "title": "Put the weekend chat in order",
+  "content": {
+    "instructions": "Anna asks Max about his weekend. Drag the lines into the right order.",
+    "rows": [
+      {
+        "prompt": "Anna",
+        "phrase": "Hallo Max! Was hast du am Wochenende gemacht?"
+      },
+      {
+        "prompt": "Max",
+        "phrase": "Ich bin nach Hamburg gefahren."
+      },
+      {
+        "prompt": "Anna",
+        "phrase": "Wirklich? Was hast du dort gemacht?"
+      },
+      {
+        "prompt": "Max",
+        "phrase": "Ich habe meine Schwester besucht, und wir haben viel gegessen."
+      },
+      {
+        "prompt": "Anna",
+        "phrase": "Das klingt schön!"
+      }
+    ]
+  }
+}

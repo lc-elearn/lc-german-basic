@@ -51,8 +51,10 @@
       "exercises": [
         "01-flashcards",
         "02-inline-choice",
+        "03-word-order",
         "04-inline-gap",
         "05-drag-fill-gaps",
+        "06-typed-transform",
         "07-dictation"
       ]
     }
