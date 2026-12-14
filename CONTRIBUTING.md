@@ -289,7 +289,8 @@ two exercises.
   Reset and Show answers do, with their icons). To write that sentence yourself, name a
   button in bold, for example `Select **Check** when you are done.`; the box then shows
   your text alone. `""` still hides the box. `**Listen**` and `**Play**` in bold show a
-  small speaker beside the word.
+  small speaker beside the word; **Again** and **Got it** show the flashcard faces, and
+  **Show transcript** and **Hide transcript** the amber eye.
 - Lesson text can name the same controls with `<strong>`: `<strong>Semantic</strong>`,
   `<strong>Alphabetical</strong>`, `<strong>Hide Russian</strong>`, `<strong>Check</strong>`,
   `<strong>Listen</strong>` and so on show the control's icon before the word. The list
@@ -664,7 +665,7 @@ strongest (full rationale in [`docs/TOOLING.md`](docs/TOOLING.md#enforcement-lay
    Auto-fixable issues are fixed and re-staged silently; an unfixable problem
    (e.g. an unused variable) **blocks the commit**.
 3. **Pre-push hook** — husky runs `bun run guards` (fast fail) then `bun run test`
-   (~10s). A red test **blocks the push**, so broken code never leaves your machine —
+   (about 15 s). A red test **blocks the push**, so broken code never leaves your machine —
    even in a fork where GitHub Actions has not been switched on yet.
 4. **CI** — GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml))
    re-runs `lint` · `lint:css` · `format:check` · `test:coverage` · `build` · `test:e2e` on every
@@ -806,22 +807,31 @@ doc it links:
   folder↔config match. The rules: [`STRUCTURE.md`](STRUCTURE.md).
 - **Exercise authoring contract** — **landed**: the shared `options` are in
   [Exercise options](#exercise-options); each type's `content` shape is its own schema.
-- **The 9 guards** (a–i) — what each checks, what fails, and how to fix it. **All nine
+- **The 10 guards** (a–j) — what each checks, what fails, and how to fix it. **All ten
   are live:** **a** config-schema (Zod at load), plus **b** naming + render-mirror, **c**
   asset-path, **d** asset-existence, **e** registry completeness, **f** token integrity
   (no raw hex/px bypassing the token chain), **g** CSS layer discipline (every rule in
   `@layer`, no `!important`), **h** semantic DOM (the spec §17 contract over rendered
   output) and **i** text integrity (no invisible mistakes in lesson text: an accent stored
-  as a separate mark, a mark with no letter under it, one word in two alphabets, and the
-  course language's own rule, keyed on `course.json`'s `languageCode`; the failure names
-  the file and the word, and the fix is to type the word again —
-  [spec](docs/specs/2026-11-12-text-integrity-guard-design.md)). **b–i** are the eight
+  as a separate mark, a mark with no letter under it, one word in two alphabets, a stored
+  bidi control, and each language's own rules read in the language the text renders in,
+  such as the Russian stress mark and the Arabic and Persian yeh and kaf; the failure
+  names the file and the field, and the fix is usually to type the word again —
+  [spec](docs/specs/2026-11-12-text-integrity-guard-design.md)) and **j** logical
+  properties (course-content code, the `.css`, `.ts` and `.tsx` under `src/exercises/`
+  and `src/lo/` outside tests and fixtures, writes start and end, not left and right: a
+  physical property or side value, an asymmetric shorthand, a side utility in a class
+  string or a `cn()` key, or an inline style; the failure names the file, the line, where
+  the side is and its logical form, and an exception needs an entry in
+  `src/guards/logical-properties-allowlist.ts` with a category and a reason —
+  [plan](docs/process/2026-12-12-rtl-pr4-plan.md#guard-j-the-rule)). **b–j** are the nine
   sweeps in `src/guards/`; **a** is not a sweep — the Zod
   schemas run on every load, and their contract tests sit beside them: the LO schemas in
   `src/config/`, each engine's exercise schema in `src/exercises/<type>/`, and the map
   the loader checks exercises with in `src/exercises/exercise-schemas.ts`.
   All are Vitest tests, so `bun run test` already enforces them, and `bun run guards`
-  runs the eight sweeps on their own in about a second. Guard h has a second half that is not in `src/guards/` at all:
+  runs the nine sweeps on their own: about 10 s of wall time, about 1.6 s of it test time
+  (2026-12-13; the rest is start-up, the language map and loading the modules). Guard h has a second half that is not in `src/guards/` at all:
   `eslint-plugin-jsx-a11y` in `eslint.config.js`, which lints the JSX as you write it —
   so an a11y mistake can fail either `bun run lint` or `bun run test`, depending on
   whether it is visible in one file or only in the assembled page. See

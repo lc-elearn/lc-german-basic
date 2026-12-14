@@ -10,8 +10,8 @@ session, on either machine.
 | `2026-08-06-post-phase-d-handover.md` | state snapshot at end of Phase D, plus the §5 decision log |
 | [`../ROADMAP.md`](../ROADMAP.md)      | larger work beyond this queue, each with its trigger       |
 
-**Last updated:** 2026-12-09 · **HEAD:** see `git log` · **Suite:** 247 files · 3081 tests green
-(Vitest) · 207 Playwright tests (69 × 3 browsers, `bun run test:e2e`; the 9 for the `home` mode not built skip) plus 171 on a `DEBUG=1` build (57 × 3, `e2e/debug/`) · CI green · `main` protected since 2026-10-21 (job E1).
+**Last updated:** 2026-12-13 · **HEAD:** see `git log` · **Suite:** 270 files · 3,852 tests green and 1 skipped
+(Vitest) · 219 Playwright tests (73 × 3 browsers, `bun run test:e2e`; the 9 for the `home` mode not built skip) plus 183 on a `DEBUG=1` build (61 × 3, `e2e/debug/`) · CI green · `main` protected since 2026-10-21 (job E1).
 
 Non-negotiable constraints for every job below live in
 [`AGENTS.md` → "Hard constraints"](../../AGENTS.md) (they grew out of
@@ -28,11 +28,11 @@ build served from a folder (`SERVE_PATH=/any/folder/ bun run test:e2e`) and unde
 bun run format && bun run lint && bun run lint:css && bun run test:coverage && bun run build && bun run test:e2e
 ```
 
-`bun run guards` (`vitest run src/guards`) is the fast subset — **254** tests in ~1s — for
+`bun run guards` (`vitest run src/guards`) is the fast subset — **872** tests, about 1.6s of test time — for
 when you only want to know whether you broke a repo-wide invariant. It is a subset of
 `bun run test`, never a replacement for the gate above. It stayed at 211 when §B landed
 **on purpose**: the docs-freshness test lives in `src/docs/`, not `src/guards/`, because
-that glob means "the spec guards' sweeps" (b–i; guard a runs in its colocated schema
+that glob means "the spec guards' sweeps" (b–j; guard a runs in its colocated schema
 tests) and a stale-tree check is not one of them.
 
 **211 → 214 on 2026-09-11**, and the rise is the rule working rather than being bent.
@@ -45,7 +45,9 @@ The outcomes block's OWN tests are not in this number: they live beside the code
 is exactly what the paragraph above is about. **216 on 2026-11-11:** E57 added two of
 guard **b**'s own (`7e85d63`): a set's exercises count as referenced, and a malformed set
 is read without throwing. **254 on 2026-11-12:** E60 added guard **i** (text integrity)
-and its 38 tests.
+and its 38 tests. **487 → 872 on 2026-12-13:** RTL PR 4 (E67) added guard **j** (logical
+properties), its TypeScript reader and its allowlist checks. The growth from 254 to 487
+between those dates was not logged here.
 
 `bun run test` (Vitest), **not** `bun test` — Bun's own runner throws on the
 `import.meta.glob` in `load-lo-glob.ts` and reports a false failure.
@@ -98,11 +100,23 @@ left, in order:
     [`docs/specs/2026-12-08-rtl-design.md`](../specs/2026-12-08-rtl-design.md), with the
     §14 addendum, and the PR 1 plan
     [`2026-12-08-rtl-pr1-plan.md`](2026-12-08-rtl-pr1-plan.md). **PR 1 (language resolver
-    and generated map) in review** as
-    [PR 204](https://github.com/lc-elearn/lc-base-template/pull/204) (branch
-    `feat/rtl-lang-map`, which also carries the spec commits); all five CI checks green on
-    `437e9f9`. Merging it, PR 2 onwards (rendering), publishing, M2 and M3 each need Ped's
-    go-ahead. Tracked as **E67** (section E).
+    and generated map) DONE 2026-12-10**: squash-merged as
+    [PR 204](https://github.com/lc-elearn/lc-base-template/pull/204) (`16d1356`, which also carries the spec commits); all five CI checks green on
+    its last head `bbcdaf7`. **PR 2 (language segments, rich-text spans, direction context,
+    title audit) built 2026-12-11** on branch `claude/rtl-segments-d10926`; validated and
+    source-reviewed 2026-12-11 (E67), and **merged 2026-12-11** as [PR 209](https://github.com/lc-elearn/lc-base-template/pull/209) (rebase-merged, `a105840`).
+    **PR 3 (guard i: effective language, Arabic and Persian letter rules, bidi controls,
+    reviewed teaching examples) merged 2026-12-12** as
+    [PR 211](https://github.com/lc-elearn/lc-base-template/pull/211) (rebase-merged;
+    `main` `8860339`; all five CI checks green). **PR 4 (logical properties and guard j)
+    merged 2026-12-13** as [PR 213](https://github.com/lc-elearn/lc-base-template/pull/213) (rebase-merged; `main` `8113740`, tree
+    `153fa1e`; CI and Pages green), from plan revision 2 (approved by Ped 2026-12-13
+    after Codex's review)
+    [`2026-12-12-rtl-pr4-plan.md`](2026-12-12-rtl-pr4-plan.md), with its inventory
+    [`2026-12-12-rtl-pr4-inventory.md`](2026-12-12-rtl-pr4-inventory.md). **PR 5 is
+    next**: not started. It, every later PR, publishing, M2 and M3 each need Ped's
+    go-ahead.
+    Tracked as **E67** (section E).
 12. **E31 — DONE 2026-10-22**: the CULP syllabi as a read-only reference, and a
     `culp-syllabus` skill that checks a teacher's material against them (below).
 13. **E32 — DONE 2026-10-22**: no generator; the CULP notes are supplied by hand and
@@ -170,7 +184,11 @@ left, in order:
     deleting it loses nothing). The authors' GitHub usernames are collected, kept outside
     this repo; each still confirms their Cambridge email is verified.
 
-**Latest, 2026-12-09 (work iMac): the select box fits its longest option and says "Select answer".** Seen in the Russian set-expression lessons (Russian PRs 57 and 58, `select` `inline-passage`): the empty closed box was a fixed width with no placeholder, "как король с королевой" barely fitted once chosen, and the open list cut it off. Empty showed nothing because the engine passed `''` for no answer and its value renderer returned `null`, so base-ui's placeholder never appeared. `SelectExercise.tsx` now passes `null`, renders the placeholder itself (new UI string `selectPlaceholder`, "Select answer", muted, `data-select-placeholder`), and stacks invisible `aria-hidden` copies of every option and the placeholder in the value's grid cell, so the box is as wide as its longest option before and after a choice. More room between text and chevron; the open list is `w-max`, never narrower than the box nor wider than the screen. At 320px the box caps at its line and its text wraps inside it. Tests first: unit tests beside the engine and in `ui-strings.test.ts`, a new showcase fixture `select-long`, `e2e/debug/select-dropdown.spec.ts` (placeholder, nothing clipped closed or open, box width unchanged by a choice, no page scroll, at 1280 and 320px) and a placeholder check in `e2e/exercise-flows.spec.ts`. Full gate and the `DEBUG=1` suite green. **Next:** the maintainer reviews and merges the pull request; the next template update carries it to the courses with PR 200.
+**Latest, 2026-12-11 (work iMac): Again, Got it and the transcript toggle get their icons (template issue 184, item 4).** The last open item of issue 184 (`stc25`). `src/components/shell/control-glyphs.ts` now names **Again** (frown, the outline button's text colour) and **Got it** (smile, `text-success`, the Check look), the faces `RateButtons.tsx` shows, and **Show transcript** (eye) and **Hide transcript** (crossed-out eye), both `text-warning` for the amber toggle in `MediaPanel.tsx`. "Hide transcript" is looked up before the "Hide {language}" fallback, so it takes the amber rather than the vocabulary's primary. The flashcards' default instructions already bold Again and Got it, so their box shows the faces with no content change. Test first (`control-glyphs.test.tsx`). Also on 11 Dec: German PR 44 (10 Dec template update) approved and merged (`d2cf33b`); German is 3 template commits behind (PR 205 and two docs commits). **Next:** the maintainer reviews the pull request; merging it closes issue 184; courses get it with their next template update.
+
+**Earlier, 2026-12-09 (work iMac): the select box merged (PR 203); a source's extract note no longer reads as a heading (PR 205, waiting on CI).** **Template PR 203** (the select box, entry below) rebase-merged at 14:23 UTC (`c08eebc`, `e321d17`). CI first failed an axe check in WebKit, dark mode, select dropdown open: the new muted placeholder on the hovered or open box measured 4.38:1; the placeholder now takes the full text colour there, as the chevron already did on hover (`e321d17`, plus a unit test written after the fix). **Template PR 205** (branch `fix/sources-note-not-heading`, auto-merge on, rebase): WAVE gave 9 alerts on a course page with a sources block. Four were "Possible heading": each citation's extract note ("This extract from p165, first 3 paragraphs.") was a short `<p>` set wholly in italic, which WAVE reads as a heading at a course's larger text size. `SourcesBlock.tsx` now renders the note as a `<small>` (`block`, same look) in its citation's list item; test first in `sources-block.test.tsx` (+1 test). The other five were "HTML5 video or audio": WAVE raises one for every `<audio>`/`<video>` as a reminder to check captions or transcripts; left as they are, since the transcripts answer it. At 15:00 UTC PR 205 was rebased on `main` after 203 merged; four of its five checks passed and "Browser tests (/course/, DEBUG=1)" was on its third attempt. **CI flake:** the browser jobs' "Install browser system libraries" step timed out six times today (PRs 202, 203, 205) before any test ran, each needing `gh run rerun <run> --failed`; worth making it sturdier (longer timeout or wider package cache in `.github/workflows/`). **Next:** check PR 205 merged (re-run the failed job if not); then sync `main` and remove the worktrees `../lc-base-template-select`, `../lc-base-template-sources` and `../lc-base-template-docs` and their branches. Re-run WAVE on a course page after the next template update, which carries PRs 200, 203 and 205. Small open point from PR 203: at 320px the full stop after a select box can wrap alone onto the next line.
+
+**Earlier, 2026-12-09 (work iMac): the select box fits its longest option and says "Select answer".** Seen in the Russian set-expression lessons (Russian PRs 57 and 58, `select` `inline-passage`): the empty closed box was a fixed width with no placeholder, "как король с королевой" barely fitted once chosen, and the open list cut it off. Empty showed nothing because the engine passed `''` for no answer and its value renderer returned `null`, so base-ui's placeholder never appeared. `SelectExercise.tsx` now passes `null`, renders the placeholder itself (new UI string `selectPlaceholder`, "Select answer", muted, `data-select-placeholder`), and stacks invisible `aria-hidden` copies of every option and the placeholder in the value's grid cell, so the box is as wide as its longest option before and after a choice. More room between text and chevron; the open list is `w-max`, never narrower than the box nor wider than the screen. At 320px the box caps at its line and its text wraps inside it. Tests first: unit tests beside the engine and in `ui-strings.test.ts`, a new showcase fixture `select-long`, `e2e/debug/select-dropdown.spec.ts` (placeholder, nothing clipped closed or open, box width unchanged by a choice, no page scroll, at 1280 and 320px) and a placeholder check in `e2e/exercise-flows.spec.ts`. Full gate and the `DEBUG=1` suite green. **Next:** the maintainer reviews and merges the pull request; the next template update carries it to the courses with PR 200.
 
 **Earlier, 2026-12-08 (work iMac): tabs keep still when one is selected (template PR 200); Russian and German PRs merged; Russian and French updates moved on.** **Template PR 200** (rebase-merged 11:49 UTC, `3171bca`, closes issue 193 from `Bagnall`, tests first): clicking a tab animated it 2px down onto the panel (shadcn's `transition-all` ran the active tab's `-mb-0.5` and padding change) and its bold label pushed the tabs to its right sideways. `TabSet.tsx` now gives every tab the active-tab geometry with transparent borders, so selection only changes colours (`transition-none`); an idle tab's hover background is clipped to the padding box with an inset `primary` shadow redrawing the rule; each label reserves its bold width with an invisible `::after` copy read from `data-label`. The issue's proposal used a second `aria-hidden` span, which put each label in the page's text twice and failed `e2e/exercise-set.spec.ts`. Two new tests in `e2e/tab-set.spec.ts`, both themes: no tab moves mid-transition or settled, and the rule stays unbroken under a hovered tab. **Russian:** PRs 54, 55, 58 and 59 merged (55 through 58, which built on it; 58 closed issue 56 and added alt text to the 20 dialogue pictures). With that, `sync-template` was prepared again from template `8a956c1` (`a6f57d3`, clean, full gate passed) and pushed; issue 60 opened for `Bagnall`. **German:** PR 40 (7 Dec template update) approved and merged; issue 39 closed. German's ruleset needs a code-owner approval, even for the template update. **French:** PR 6 reviewed (template code only, no course content) and approved; `Bagnall` merges it. **Spanish:** issue 19 nudged (`erb36`, no activity since 27 Nov). **Greek NT:** still no author; no issue opened. **Later the same day:** `Bagnall` merged French PR 6 and opened Russian PR 61 (8 Dec update, closes issue 60; head `a6f57d3`, template code only, same as template `8a956c1`); `erb36` opened Spanish PR 20 (7 Dec update, closes issue 19; head `b70a6cb`, template `8318ca5`, 100 files for 72 commits). Both reviewed against template `main`: their code differs only by PR 200 (not in them) and, in Spanish, the two `// pilot R5`/`R11` comment lines already on Spanish `main` in `src/main.tsx` (optional tidy, noted on the PR). Both approved. **German PR 43** (`stc25`, exercise instructions name the controls and say how to answer, 48 lesson files, no approval needed) merged with a merge commit (`460706a`); German has no open PRs. **Next:** `Bagnall` merges Russian PR 61 and `erb36` Spanish PR 20 (merge commit); the next template update carries PR 200 to the courses; Russian issue 50 may be done and needs checking; template issue 184 may be covered by PRs 187–189 and needs checking before closing.
 
@@ -496,17 +514,18 @@ MacBook Pro (`docs/TOOLING.md`, "Browser tests").
 
 ---
 
-## A. Guards — 0 of 9 open — all nine guards live
+## A. Guards — 0 of 10 open — all ten guards live
 
 Guards **a** (config-schema, 19), **b** (naming + render-mirror, 20), **c** (asset-path,
 21), **d** (asset-existence, 22), **e** (registry, 23), **f** (token integrity, 24),
-**g** (CSS layer discipline, 25), **h** (semantic DOM, 26) and **i** (text integrity, E60,
-added 2026-11-12) are all done. **Section A is
+**g** (CSS layer discipline, 25), **h** (semantic DOM, 26), **i** (text integrity, E60,
+added 2026-11-12) and **j** (logical properties, E67's PR 4, added 2026-12-13) are all
+done. **Section A is
 closed** — nothing here is open, and the per-guard notes below are kept only because each
 records a rule that is narrower than the spec sentence it came from, and that is worth
 reading before touching the guard or the code it protects.
 
-The ritual every one of them followed, the ninth (i) included: **write a
+The ritual every one of them followed, the ninth (i) and tenth (j) included: **write a
 deliberately-broken fixture first, prove the guard blocks it, then make the real repo
 green** — and plant a real violation in source once, to see how many other test files stay
 quiet. A guard that was never seen to fail is a guard that might be asleep.
@@ -3189,20 +3208,221 @@ rather than the Language Centre's course factory; the maintainer took three smal
 - **E64 — a pressed toggle button's hover contrast. OPEN, not started.** A pressed (filled) toggle button under the mouse measures 3.54:1 in light mode, below the 4.5:1 text bar: `buttonVariants`' default variant hovers to `hover:bg-primary/80` (`src/components/ui/button.tsx`). It affects every such button, including the vocabulary block's Semantic and Alphabetical toggles, so it is a theme change rather than a block fix (`change-theme` skill). Found while building E63 (2026-11-12); proposed to the maintainer as its own task. **Verify:** a contrast check of a pressed toggle on hover, light and dark.
 - **E65 — GitHub Pages previews and an organisation landing page. PARTLY DONE.** Every course publishes `main` to `https://lc-elearn.github.io/<repo>/` (`.github/workflows/pages.yml`, debug pages on the template only, `scripts/check-no-debug-pages.ts` stops a course build that has one); the public repo `lc-elearn/lc-elearn.github.io` lists every course hourly from its `course.json`. Spec `docs/specs/2026-11-13-github-pages-previews-design.md`, plan `docs/process/2026-11-13-github-pages-previews-plan.md`. **Done 2026-11-13:** the template's preview (PR 122, `3371438`) and the landing repo, both live. **Done 2026-11-16:** the organisation page https://github.com/lc-elearn now links the previews: a profile README (`profile/README.md` in the new public repo `lc-elearn/.github`) points to https://lc-elearn.github.io/, the published site and this template, and says a preview is not the published course. Edit it on GitHub; deleting that repo removes it. **Open:** each course gets `pages.yml` with its template update, then the organisation Owner switches Pages on (**Settings → Pages → Source: GitHub Actions**) without asking the author (decided 2026-11-16): French is deferred until Russian is complete (decided 2026-11-17): no checks on it until the maintainer restarts French work, then its author merges the update from issue 5 and Pages is switched on. **Done 2026-11-16:** Spanish and Russian previews live (switched on after their updates, PRs 6 and 25; `pages.yml` run once by hand, since the merge's own run had skipped). **Done 2026-11-17:** German's preview live (switched on after its update, PR 2; `pages.yml` run 44164671631 and `publish.yml` run 44164850737 by hand). **Verify:** each course's preview opens at `/<repo>/` with no debug pages, and its card is on https://lc-elearn.github.io/ with the right lesson count.
 - **E66 — the listen-along list block. DONE 2026-11-20** (PR 154; spec `cc2a2f5`, build `be0d526`). One recording above rows of cells, each row with a hidden `start`; the row being heard is lit, a row click or its speaker plays only that row's slice, 8 rows or more split into two tables; a block type `listen-along` and a tab's `listenAlong`. Spec `docs/specs/2026-11-20-listen-along-design.md` (deviations D1–D4 in its header), plan `docs/process/2026-11-20-listen-along-plan.md`, CONTRIBUTING "Listen-along list". **Changed 2026-11-30 (D5, PR 190):** a row press plays on to the end instead of only its slice. **Open:** the start-time helper (DEBUG-only page proposing starts from the pauses, a second PR); German lesson 1's Alphabet tab, converted by its author from the snippet in German issue 25 (posted 2026-11-30). **Verify:** `listen-along-timing.test.ts`, `listen-along-schema.test.ts`, `ListenAlong.test.tsx`, `listen-along-block.test.tsx`, `tabs-block.test.tsx`, and `DEBUG=1` `e2e/debug/listen-along.spec.ts`.
-- **E67 — right-to-left support, Arabic first. OPEN: PR 1 in review.** Spec
+- **E67 — right-to-left support, Arabic first. OPEN: PRs 1–4 merged; PR 5 next, not
+  started.** Spec
   [`docs/specs/2026-12-08-rtl-design.md`](../specs/2026-12-08-rtl-design.md), architecture
   approved in principle (Ped, 2026-12-09); entry point
   [`RIGHT-TO-LEFT.md`](RIGHT-TO-LEFT.md). Milestones (spec §1): **M1** the template
   renders right to left, shown by an Arabic starter built as a second profile; **M2**
   each language's acceptance (Arabic first); **M3** the old lessons migrated. The PR
   sequence and waves are in spec §10 and §14.
-  - **PR 1 — language resolver and generated language map.** In review,
-    [PR 204](https://github.com/lc-elearn/lc-base-template/pull/204), branch
-    `feat/rtl-lang-map`; plan [`2026-12-08-rtl-pr1-plan.md`](2026-12-08-rtl-pr1-plan.md).
-    No visible change. All five CI checks green. Merge needs Ped's approval.
+  - **PR 1 — language resolver and generated language map. DONE 2026-12-10**:
+    [PR 204](https://github.com/lc-elearn/lc-base-template/pull/204), squash-merged as `16d1356`; plan
+    [`2026-12-08-rtl-pr1-plan.md`](2026-12-08-rtl-pr1-plan.md). No visible change. All
+    five CI checks green on its last head `bbcdaf7`.
+  - **PR 2 — segments, rich-text spans and direction context. DONE 2026-12-11**:
+    [PR 209](https://github.com/lc-elearn/lc-base-template/pull/209), rebase-merged as seven commits ending `a105840`; branch `claude/rtl-segments-d10926` on `0ac0427`; plan revision 3
+    [`2026-12-10-rtl-pr2-plan.md`](2026-12-10-rtl-pr2-plan.md) (`a6046b9`). Every title field takes a string or language segments
+    (spec §4.3); rich text gains `<span lang>` (§4.4); one renderer, `src/components/lang/`;
+    `plainText` and `displayText` (§4.5); exercise sets named by their heading; the title
+    audit (`bun scripts/title-audit.ts`, §8.2) lists plain-string titles for review, and
+    a person's review of its list identified the template's `Bienvenido`, now tagged
+    Spanish. The audit only lists titles for a person to review; it decides nothing, and a
+    hover title with no `lang` is reported as inherited from its usages. **Validated 2026-12-11** on the reviewed tree, on baseline `0ac0427`: full debug suite
+    183 passed; required gate green (format, lint, CSS lint, 256 test files with 3172
+    passed and 1 skipped, build, browser tests 210 passed and 9 skipped). **Source review:**
+    Codex reviewed the Tasks 4–6 checkpoint, review packet 2 and its follow-up, and found
+    no remaining blocking issue. **LTR regression:** `dist-diff` against `0ac0427`
+    exits 1, for the default base and `/course/`. The reviewed differences are the
+    planned HTML changes (the landing heading's span; `aria-labelledby` on the exercise
+    set's tab row and dropdown) and one accepted, bounded exception (Codex, packet 2
+    review): the shared chunk `assets/lang-*.js` is named `assets/lo-schema-*.js`, with
+    the matching `modulepreload` line on `index.html` and `example.html`. The Vite
+    configuration and `dist-diff` are unchanged. **Pull request:** pushed and
+    opened 2026-12-11 with Ped's go-ahead; all five CI checks green on `493ad53a`; Codex's
+    corrections to its description applied. **Bundle budget:** PR 2 takes `main-*.js` to
+    140.11 kB (+0.35; +0.64 with the shared preloaded chunk), over the < 140 kB budget;
+    Ped accepted raising it to < 141 kB on 2026-12-11 (`docs/TOOLING.md`, "Bundle
+    budget"), with the earlier unlogged +2.30 kB recorded separately. **Follow-up:** an
+    automated budget check, since nothing tests it. **Merged 2026-12-11** with Ped's go-ahead:
+    rebased onto `0c5afab` (PR 208), all five CI checks green on `329b684a`, rebase-merged
+    as `a105840` (14:46 UTC). The Pages deploy of `a105840` succeeded; the live front
+    page's `Bienvenido` carries `lang="es"`, and `exercise-showcase.html` shows the
+    mixed-language set's tabs as "Part N الجزء", the tab row named by its heading.
+  - **PR 3 — guard i additions and the span's `data-example`. DONE 2026-12-12**:
+    [PR 211](https://github.com/lc-elearn/lc-base-template/pull/211), rebase-merged on
+    12 December 2026 with Ped's go-ahead after Codex's final review, as 13 commits ending
+    `8860339` on `main` (the merged tree equals the reviewed head `214bc1e`'s, `193091a`);
+    all five required CI checks green on `214bc1e`. Plan revision 4
+    [`2026-12-12-rtl-pr3-plan.md`](2026-12-12-rtl-pr3-plan.md). Merging it completes PR 3
+    only: it does not make RTL acceptance (M1, M2) complete, and the follow-ups below stay
+    open. What it does is in the guard spec's §7
+    ([`2026-11-12-text-integrity-guard-design.md`](../specs/2026-11-12-text-integrity-guard-design.md)).
+    **Maintainer decisions following independent review** (Codex reviewed each
+    checkpoint; Ped is the approval authority): the guard-side text-field map (R1); a
+    render-agreement test (R2); `RU_LEGACY_RULE_4` with clause 3 (R3, R6); unused hover
+    cards unresolved (R4); four gated checkpoints (R5); the bidi rule on asset paths (R7);
+    D7 below; the teaching-examples register, matched by file, field, `lang`, exact text
+    and occurrence, exempting only `wrong-letter` in the span's own language, maintainer-
+    owned through CODEOWNERS.
+    - **D7, approved 2026-12-12 after Codex's review: Russian backwards compatibility on
+      values that are not text.** In a course whose `languageCode` is Russian, rule 4 (the stress
+      mark) keeps reading ids, enums, `lang` values and other non-asset values the map
+      calls `none`, as it did before PR 3. It gives them no rendered language, the Arabic
+      and Persian letter rules never read them, and direct asset paths stay excluded.
+      It leaves with `RU_LEGACY_RULE_4`, by the same recorded decision.
+    - **Follow-up: the Russian course's 79 stressed strings in implicitly English fields
+      (retires `RU_LEGACY_RULE_4`).** Guard i reads them through `RU_LEGACY_RULE_4`'s
+      clause 2: 69 vocabulary topic headings, 9 intro `content.text` paragraphs and 1
+      gloss, none with explicit language markup (PR 3's scan of the Russian course at
+      `8862d96`). Each is reviewed in the Russian course: Russian text gets a `lang='ru'`
+      span or segment, and English text loses its stray stress mark. No course content
+      changes as part of PR 3. **Retiring the exception:** once that review is done and
+      the template's plain-string engine fields that cannot carry a language (spec §11)
+      have been reviewed, check whether strict effective language alone keeps the
+      protection the course needs (a rescan shows nothing read only by clause 2 or 3, and
+      D7's metadata values no longer need rule 4). Then remove `RU_LEGACY_RULE_4` and D7
+      together, by a recorded maintainer decision after review.
+    - **Accessibility: course-language text inside English accessible text.** Found by
+      PR 3's render agreement (`src/guards/text-fields.render.test.tsx`) and left as it
+      renders. Each is checked in markup only; no screen reader has been tried, so how a
+      screen reader speaks them is **not confirmed**.
+      - **line-match word label** (`LineMatchExercise.tsx`, "Word {label}: select to
+        connect", an English `aria-label`). **PR 10.** Acceptance: the label's word sits
+        in its own language (an accessible name built from a `lang` element, e.g.
+        `aria-labelledby`), the render-agreement allowance is removed, and a screen-reader
+        check is recorded.
+      - **vocabulary Listen button** (`VocabularyRow.tsx`, "Listen: {term}" as `title`
+        and `aria-label`). **PR 9.** Acceptance: the term in the accessible name and the
+        tooltip carries the course language, the allowance is removed, and a screen-reader
+        check is recorded.
+      - **modal screen-reader description** (`ModalProvider.tsx`, "Extra information
+        about {title}", which ignores `modal.lang`). **PR 9.** Acceptance: the title inside
+        the description renders in the modal's language, the allowance is removed, and a
+        screen-reader check is recorded.
+      - **conjugation screen-reader label** (`ConjugationExercise.tsx`, "Conjugated form
+        for {person}"). **Release 2** (typed-answer engines). Acceptance as above.
+      - **Also found, not caught by a probe, left as they render:** the vocabulary
+        self-test's hidden-word span and its A–Z letter headings show the term with no
+        `lang`; AnswerFeedback's screen-reader key lists the differing segments with no
+        `lang`; drag-fill-gaps' `labels.blank` is an English string used as an
+        `aria-label` inside the sentence's course-language `<p lang>` (mapped as course
+        language for that reason). Each goes with its engine or block PR (9–13).
+  - **PR 4 — logical properties in course-content code, and guard j. MERGED
+    2026-12-13** as [PR 213](https://github.com/lc-elearn/lc-base-template/pull/213), rebase-merged with Ped's go-ahead after Codex's
+    independent review. Built on branch `claude/rtl-logical-properties` from `main`
+    `0b39510`; plan revision 2
+    [`2026-12-12-rtl-pr4-plan.md`](2026-12-12-rtl-pr4-plan.md), approved by Ped on
+    2026-12-13 after Codex's review, with decisions P4-1 to P4-12 in principle and binding
+    conditions C1–C6; inventory
+    [`2026-12-12-rtl-pr4-inventory.md`](2026-12-12-rtl-pr4-inventory.md). It adds no `dir`
+    anywhere: nothing renders right to left yet, and RTL acceptance (M1, M2) and the
+    keyboard checks (spec §6.6) are not met by it. Four checkpoints, each gated and stopped
+    for review before the next, all four closed by Ped (the hashes below are the reviewed
+    branch's; their `main` equivalents are under "The merge"):
+    - **Checkpoint 1, `50e34de`: the seven conversions** (C9 and T1–T6 in phrase-reorder,
+      inline-gap, line-match and select) to start and end. Each resolves to the same side
+      in LTR. The browser comparison (widths, themes, portals, focus rings, keyboard
+      order) found no difference caused by them; the two it showed were the baseline's
+      own rendering variation, shown in an evidence addendum. Ped closed that evidence;
+      Codex's later review of the addendum recommended the same closure.
+    - **Checkpoint 2, `32754af`: `src/guards/` leaves Tailwind's scan** in `index.css`
+      and `debug.css` (P4-12), so guard literals never reach the stylesheet. Main CSS lost
+      four stray utilities the guard tests had been shipping, an empty media wrapper, and
+      the unused generated `--color-border` declaration; its source definition in
+      `app.css` and its debug consumer (`sandbox.css`, through the debug sheet) are
+      unchanged. Accepted by Codex and Ped.
+    - **Checkpoint 3, `2fe31b8`, `5957cd7` and the correction `ef40eb4`: guard j.**
+      The CSS reader (`css-source.ts`) gains each declaration's selector and full at-rule
+      context, and `@apply` statements; a syntax-only TypeScript reader (`ts-source.ts`,
+      the existing `typescript` parser, no program, no new dependency) finds strings,
+      template parts, object keys and style writes with their owners, and a file that does
+      not parse fails naming it. Codex's review of `5957cd7` found five gaps (R1–R5), all
+      closed in `ef40eb4`, which Codex accepted: theme colours and opacities on side borders, and
+      arbitrary positions (checked against Tailwind 4.3.1 with this theme); asymmetric
+      style writes; inherited object names such as `constructor`; the keys of `cn()` and
+      `clsx()`; style variables resolved by scope. Ped closed Checkpoint 3 on 2026-12-13,
+      keeping the colour grammar and its theme-wide test, keeping `perspective-origin` out
+      of scope, and accepting `ts-source.ts`'s coverage with the follow-up below.
+    - **Checkpoint 4, `dcc23cf`: this documentation.** Codex's review found five
+      documentation corrections (guard counts, timings, build attribution, this
+      chronology, test claims), made in `6c079bd`, which Codex accepted; Ped closed
+      Checkpoint 4.
+    - **Guard j's scope:** the `.css`, `.ts` and `.tsx` under `src/exercises/` and
+      `src/lo/`, outside tests, test helpers and fixtures: 158 files (18 CSS, 140 TS/TSX).
+      **It fails** a physical property or side value, an asymmetric four-value shorthand or
+      radius, a side utility (with variants, arbitrary values, theme colours and
+      opacities), a class root built at run time, an inline style (a style object, resolved
+      by scope in the same file, or a style write), and a `cn()` or `clsx()` key. **It does
+      not read**, each limit pinned by a passing test unless said otherwise: transforms, shadows, gradients and
+      clip-paths; percentage positions; a single `var()`; a dynamic root shared with
+      colours and sizes; style objects from another file, spread or computed; JavaScript
+      geometry and arrow keys; classes passed in as props; `perspective-origin` (outside
+      the approved properties). **Documented, no test of its own:** a `var` hoisted out of
+      a nested block is not followed (`ts-source.ts`'s header); and because colour names
+      are a grammar, not a theme lookup, an unknown colour-shaped name fails too (checked
+      by hand on 2026-12-13).
+    - **The eleven exceptions** (`src/guards/logical-properties-allowlist.ts`, each by
+      structural identity, with a category and reason): C1 `centring` (flashcards);
+      C2–C7 `chrome` (flashcards and the flip cue); C8 `deferred` until **PR 13**
+      (memory-match's audio badge); T7 (two tokens) and T8 `primitive-override` on the
+      Select primitive, which **PR 10** reviews whole. An exception cannot move: a stale or
+      over-matching entry fails, and so does one moved to another element, sibling,
+      selector or condition.
+    - **Cost and coverage:** the sweep takes about 63 ms (the TypeScript reader 48 ms of
+      it); `bun run guards` went from about 9.1 s to about 10 s of wall time (487 to 872
+      tests, test time 1.22 to 1.60 s). Line coverage: the rule table, the sweep and the
+      allowlist 100%, `css-source.ts` 96.3%, `ts-source.ts` 95.9%.
+    - **Build:** against `0b39510`, every production difference at both bases is one of
+      Checkpoint 1's or Checkpoint 2's accepted changes: five intended assets (the
+      `InlineTypedGapExercise`, `LineMatchExercise` and `SelectExercise` chunks,
+      `PhraseReorderExercise.css` and `main.css`) and 23 that change only through the
+      hashed names they reference, `main.js` among them. Checkpoints 3 and 4 change no
+      built file. Budget in `docs/TOOLING.md`, "Bundle budget".
+    - **Follow-up, non-blocking (Ped, 2026-12-13):** tests for `ts-source.ts`'s scope
+      lookup through `for` initialisers, catch bindings and same-named function or class
+      declarations, and for the two documented behaviours above that have none. Also
+      non-blocking: `CONTRIBUTING.md`'s link to `docs/TOOLING.md`'s coverage heading is
+      broken, and was already at `0b39510`.
+    - **Routed, not PR 4's:** G1 (the hover card's overflow on the left edge) to **PR 9**;
+      G5 (arrow keys in a radio group) to **PR 13**; X1 (line-match's "on the left"
+      instruction) to **PR 10**; L1 (chrome a `dir` could reach) to **PR 7**; S1 (the
+      pill row's separator hairline) to whoever brings inline-choice to RTL; G4
+      (inline-gap's hangs) to release 2. Also outside it: excluding test files elsewhere
+      in `src/` from Tailwind's scan.
+    - **For investigation only, not PR 4's (found by the Lighthouse comparison below;
+      already in `0b39510`, on the debug exercise showcase only):** memory-match's
+      face-down cards, whose accessible name does not contain their visible text
+      (`label-content-name-mismatch`, 8 nodes); and word-spot's short tokens, under the
+      24 px target size (`target-size`, 4 nodes). No fix and no issue yet.
+    - **The pull request:** opened 2026-12-13 at head `6c079bd` (tree `153fa1e`); five CI
+      checks green. After Codex's review on GitHub its description was corrected without
+      a new commit: the change type, `main.css`'s attribution to both checkpoints, and the
+      accessibility and visual evidence. Lighthouse 13.6.0 accessibility, `0b39510`
+      against the head: `index.html` and `example.html`, desktop and mobile, and
+      `example.html` with every section open, 100 in both builds; the debug exercise
+      showcase 97 in both, the same nodes; no new finding. Before/after screenshots of the
+      four engines, from Checkpoint 1's evidence, were verified independently by Codex
+      but **not attached** to the pull request. **No manual screen-reader check was
+      performed**; what was checked instead is semantic inspection of the diff, axe in
+      the browser suite (three browsers) and the Lighthouse comparison.
+    - **The merge:** rebase-merged 2026-12-13 at 19:01 UTC, pinned to `6c079bd`, giving
+      `main` `8113740` with tree `153fa1e`, the approved tree. GitHub rebased the nine
+      commits; each keeps its tree, its patch (`git patch-id`) and its message:
+      `cbc7f50` → `25bee40`, `b7021a5` → `27b7409`, `50e34de` → `d05da64`, `32754af` →
+      `a11f781`, `2fe31b8` → `0b55909`, `5957cd7` → `fe832ee`, `ef40eb4` → `f3fb56b`,
+      `dcc23cf` → `f067699`, `6c079bd` → `8113740`. After it, `main`'s CI (five jobs) and
+      Pages (which deploys on every push to `main`) both succeeded. GitHub deleted the
+      remote branch itself (`delete_branch_on_merge`); the local branch and worktree are
+      kept.
+  - **Keyboard order and input direction — SPECIFIED 2026-12-11, not implemented, not
+    verified**: spec
+    [§6.6](../specs/2026-12-08-rtl-design.md#66-keyboard-order-and-input-direction).
+    Binds every engine and block PR (10–13, and the typed-answer engines in release 2);
+    its checks 1–6 are for the typed-answer engines and sit in spec §9.5's acceptance
+    table. PR 2's language spans do not satisfy them.
   - **Not started, each needs Ped's go-ahead** (spec §10 table, dependencies in §14.3):
-    PR 2 segments, rich-text spans and direction context; PR 3 guard i additions; PR 4
-    logical properties and their guard; PR 5 `RTL_SUPPORTED` gate; PR 6 profiles and
+    PR 5 `RTL_SUPPORTED` gate; PR 6 profiles and
     isolated builds; PR 7 the Arabic starter content; PR 8 fonts and tokens; PR 9 content
     blocks; PRs 10–13 the engines wave by wave; PR 14 author guidance. Then publishing the
     RTL site (spec §5.6), M2 and M3.

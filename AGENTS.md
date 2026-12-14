@@ -36,7 +36,8 @@ bun run format && bun run lint && bun run lint:css && bun run test:coverage && b
   `import.meta.glob` in `src/lo/load-lo-glob.ts` and reports a false failure. Calling
   `vitest` or `tsc -b` directly needs `bun run lang:map` once first: the language map they
   import is generated and git-ignored (`docs/TOOLING.md`, "Language map").
-- `bun run guards` is the fast invariant sweep (~1s). A subset of `test`, never a
+- `bun run guards` is the invariant sweep (about 10 s of wall time, about 1.6 s of it
+  test time). A subset of `test`, never a
   substitute for the gate above.
 - Run the gate before every commit. Do not report success without running it. The
   pre-push hook re-runs `guards` and `test`, but it is a backstop, not the gate.
@@ -110,9 +111,9 @@ bun run test:e2e`; and a fixed address: `BASE_URL=/course/` on both commands.
   `e2e/`: Playwright specs, run by `test:e2e` (`STRUCTURE.md`).
 - Files under 800 lines.
 
-## The nine guards
+## The ten guards
 
-Guards b–i are Vitest sweeps in `src/guards/` (plus `eslint-plugin-jsx-a11y` for guard
+Guards b–j are Vitest sweeps in `src/guards/` (plus `eslint-plugin-jsx-a11y` for guard
 h's per-file half); guard a is the Zod schemas, run on every load and tested beside
 them (`src/config/`, and each engine's schema in `src/exercises/`). All are Vitest
 tests, so `bun run test` already enforces them. **Do not weaken a
@@ -120,7 +121,7 @@ guard to make a change pass** — if a guard fires, the code is wrong, or the ru
 genuinely needs a written-down narrowing with its reasoning in the guard header.
 
 The canonical short list is
-[`CONTRIBUTING.md` → "The 9 guards"](CONTRIBUTING.md#locked-spec-decisions).
+[`CONTRIBUTING.md` → "The 10 guards"](CONTRIBUTING.md#locked-spec-decisions).
 Do not fork a second copy of it.
 
 ## Commits

@@ -178,3 +178,24 @@ test('.hover-term is bold, in --hover-term, with a dotted underline', () => {
   expect(rule).toContain('font-weight: 700;');
   expect(rule).toContain('text-decoration-style: dotted;');
 });
+
+describe('language spans (RTL spec §4.4)', () => {
+  test('renders lang always, and dir only where the direction changes', () => {
+    expect(renderAuthored("a <span lang='ar'>ع <span lang='en'>E</span></span>")).toBe(
+      'a <span lang="ar" dir="rtl">ع <span lang="en" dir="ltr">E</span></span>',
+    );
+  });
+
+  test('a same-direction language gets lang and no dir', () => {
+    expect(renderAuthored("<span lang='es'>hola</span>")).toBe('<span lang="es">hola</span>');
+  });
+
+  test("a span marked data-example='incorrect' renders exactly as an unmarked one (spec §8.1)", () => {
+    expect(renderAuthored("a <span lang='fa' data-example='incorrect'>ي</span>")).toBe(
+      renderAuthored("a <span lang='fa'>ي</span>"),
+    );
+    expect(renderAuthored("<span lang='fa' data-example='incorrect'>ي</span>")).toBe(
+      '<span lang="fa" dir="rtl">ي</span>',
+    );
+  });
+});
