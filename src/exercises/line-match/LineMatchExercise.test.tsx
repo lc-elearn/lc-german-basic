@@ -56,3 +56,46 @@ describe('LineMatchExercise text prompts', () => {
     expect(textHtml).toContain('Word matching: marriage');
   });
 });
+
+// RTL PR 4 (T3–T5, spec §6.5): the cards' text and the connector dot use start and end,
+// so they follow the column's direction once a later PR gives it one. In LTR, start is
+// left: nothing moves.
+describe('LineMatchExercise logical sides', () => {
+  const textFixture = lineMatchFixtures.find((fixture) => fixture.id === 'line-match-words');
+  const textHtml = renderToStaticMarkup(
+    <LineMatchExercise config={textFixture?.config as never} />,
+  );
+  const sourceCount = (textHtml.match(/aria-label="Item \d+: /g) ?? []).length;
+
+  test('a text prompt aligns to its start edge', () => {
+    expect(textHtml).toContain('<span class="min-w-0 text-start font-semibold text-foreground">');
+  });
+
+  test('every source card pushes its dot to the end edge', () => {
+    expect(sourceCount).toBeGreaterThan(0);
+    expect(textHtml.match(/<span class="ms-auto">/g)).toHaveLength(sourceCount);
+    expect(html.match(/<span class="ms-auto">/g)).toHaveLength(items.length);
+  });
+
+  test('every word card aligns its text to the start edge', () => {
+    const words = html.match(/<button[^>]*aria-label="Word [^"]*"[^>]*>/g) ?? [];
+    expect(words).toHaveLength(items.length);
+    for (const word of words) expect(word).toMatch(/class="[^"]*\btext-start\b/);
+  });
+});
+
+// Validate run, 2026-12-10: an empty mobile dropdown showed nothing at all. Its value was
+// '' (base-ui counts that as chosen) and the renderer returned null for it, so the
+// "Choose the matching word" placeholder never appeared. The select exercise's pattern
+// (issue fixed 9 Dec): no answer is null, and the renderer draws the muted placeholder.
+describe('LineMatchExercise mobile dropdown', () => {
+  test('an empty dropdown shows its placeholder', () => {
+    const triggers = html.match(/<button[^>]*data-slot="select-trigger"[\s\S]*?<\/button>/g) ?? [];
+    expect(triggers.length).toBe(items.length);
+    for (const trigger of triggers) {
+      expect(trigger).toMatch(
+        /<span data-select-placeholder=""[^>]*>Choose the matching word<\/span>/,
+      );
+    }
+  });
+});

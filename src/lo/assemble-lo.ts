@@ -37,9 +37,13 @@ import {
   type LoExerciseConfig,
   type LoHero,
 } from '@/config/lo-schema';
-import type { ExerciseType } from '@/config/exercise-types';
+import { RTL_SUPPORTED, type ExerciseType } from '@/config/exercise-types';
+import type { Title } from '@/config/title-schema';
+import { TARGET_DIR } from '@/lib/lang';
+import { plainText } from '@/lib/title-text';
 import { resolveSetInstructions, savesProgress } from '@/exercises/lib/instructions';
 import type { Media } from './blocks/media-schema';
+import { rtlGateMessage, type RtlPolicy } from './rtl-gate';
 import { parseRichTextEntry } from './rich-text/parse-rich-text-entry';
 import {
   collectEntryModalTargets,
@@ -90,7 +94,7 @@ export interface AssembledExerciseSet {
   readonly kind: 'set';
   /** The accordion id: `exercise-set-<first tab's ref>`, unique because a ref is used once. */
   readonly id: string;
-  readonly title: string;
+  readonly title: Title;
   /** The box above the tabs: the set's own text, or its one engine's default copy. */
   readonly instructions: string;
   readonly tabs: readonly AssembledSetTab[];
@@ -107,8 +111,8 @@ export function isExerciseSet(entry: AssembledExerciseEntry): entry is Assembled
 /** One section, with its parts resolved in declared order. */
 export interface AssembledSection {
   readonly id: string;
-  readonly label: string;
-  readonly navLabel?: string;
+  readonly label: Title;
+  readonly navLabel?: Title;
   readonly blocks: readonly AssembledPart<BlockConfig>[];
   readonly exercises: readonly AssembledExerciseEntry[];
 }
@@ -117,8 +121,8 @@ export interface AssembledSection {
 export interface AssembledLo {
   /** The LO folder name (`lo-00-example`) — the single source of truth for identity. */
   readonly slug: string;
-  readonly title: string;
-  readonly description?: string;
+  readonly title: Title;
+  readonly description?: Title;
   /** Author-relative card illustration path; absent when the author declared none. */
   readonly image?: string;
   /** Page hero banner art; absent when the author declared none (the band renders). */
@@ -180,12 +184,15 @@ function requireFile(
  * @param slug the LO folder name, e.g. `lo-00-example`
  * @param tree the LO's already-read files
  * @param exerciseSchema the per-type content schemas; absent skips that check
+ * @param rtl the right-to-left gate's policy: the course's `TARGET_DIR` and the shipped
+ *   `RTL_SUPPORTED` unless a test passes its own; the readers never pass one
  * @throws Error naming the offending file when any part is missing or invalid
  */
 export function assembleLo(
   slug: string,
   tree: LoFileTree,
   exerciseSchema?: ExerciseSchemaLookup,
+  rtl: RtlPolicy = { dir: TARGET_DIR, supported: RTL_SUPPORTED },
 ): AssembledLo {
   const manifestPath = loPath(slug, 'lo.json');
   const manifest = parseFile(LoManifestSchema, tree.manifest, manifestPath);
@@ -256,6 +263,10 @@ export function assembleLo(
     const filePath = loPath(slug, `exercises/${ref}/exercise.json`);
     const raw = requireFile(tree.exercises, ref, filePath);
     const config = parseFile(LoExerciseConfigSchema, raw, filePath);
+    // A right-to-left course may load only the engines on RTL_SUPPORTED (RTL spec §5.5).
+    // Checked once the envelope has named the engine, and before that engine's schema.
+    const refusal = rtlGateMessage(config.type, filePath, rtl);
+    if (refusal !== null) throw new Error(refusal);
     // The envelope only says which engine; the engine's own schema checks the
     // content and the options, here at load, so a bad exercise fails the build and not
     // the learner.
@@ -270,14 +281,16 @@ export function assembleLo(
       config: loadExercise(tab.exercise),
       ...(tab.media === undefined ? {} : { media: tab.media }),
     }));
+    // Compared and quoted as plain text: segments are one label to a learner.
     const titles = new Set<string>();
     for (const { config } of tabs) {
-      if (titles.has(config.title)) {
+      const title = plainText(config.title);
+      if (titles.has(title)) {
         throw new Error(
-          `${manifestPath}: the exercise set "${set.title}" has two tabs titled "${config.title}" — a tab's label is its exercise's title, and learners tell tabs apart by it`,
+          `${manifestPath}: the exercise set "${plainText(set.title)}" has two tabs titled "${title}" — a tab's label is its exercise's title, and learners tell tabs apart by it`,
         );
       }
-      titles.add(config.title);
+      titles.add(title);
     }
     const types = tabs.map((tab) => tab.config.type);
     const instructions = resolveSetInstructions(set.instructions, types, {
@@ -286,7 +299,7 @@ export function assembleLo(
     });
     if (instructions === null) {
       throw new Error(
-        `${manifestPath}: the exercise set "${set.title}" mixes ${[...new Set(types)].join(' and ')} — write its instructions, since no one engine's default copy fits`,
+        `${manifestPath}: the exercise set "${plainText(set.title)}" mixes ${[...new Set(types)].join(' and ')} — write its instructions, since no one engine's default copy fits`,
       );
     }
     return {

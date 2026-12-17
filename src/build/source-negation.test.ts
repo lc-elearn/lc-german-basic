@@ -12,6 +12,9 @@
  *   - negation MISSING for an unused file  → bytes not saved. Untidy.
  *   - negation PRESENT for a USED file     → live component ships without its CSS.
  */
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   findUnusedUiModules,
@@ -19,6 +22,7 @@ import {
   readAppSources,
   readIndexCss,
   readUiModules,
+  UI_DIR,
   unscannedDirsFrom,
 } from './source-negation';
 
@@ -50,6 +54,16 @@ describe('the @source not list', () => {
   it('leaves no unused wrapper unnegated', () => {
     const missed = unused.filter((m) => !negated.includes(m));
     expect(missed, `unused but still scanned: ${missed.join(', ')}`).toEqual([]);
+  });
+});
+
+// The guards are Node-only checks that style nothing, but their tests spell the very
+// utilities they check for, and Tailwind shipped what only they mentioned in main-*.css
+// (RTL PR 4, decision P4-12). This file is scanned too, so it names no utility. Read
+// through the same parser as the list above, so a commented-out line does not count.
+describe('guard sources stay out of the main scan', () => {
+  it('index.css does not scan src/guards/', () => {
+    expect(unscannedDirsFrom(readIndexCss())).toContain('src/guards/');
   });
 });
 
@@ -212,5 +226,23 @@ describe('importers the main scan never sees', () => {
         '@source not "./sandbox";\n@source not "./showcase";\n@source not "../docs";\n@source not "./components/ui/badge.tsx";',
       ),
     ).toEqual(['src/sandbox/', 'src/showcase/', 'docs/']);
+  });
+});
+
+describe('readUiModules', () => {
+  // A test colocated beside a wrapper (select.test.tsx) is not a wrapper: nothing imports
+  // it, and counting it made the guard demand a negation for it.
+  it('lists the wrappers, not the tests beside them', () => {
+    const root = mkdtempSync(path.join(tmpdir(), 'ui-modules-'));
+    try {
+      const ui = path.join(root, UI_DIR);
+      mkdirSync(ui, { recursive: true });
+      for (const name of ['select.tsx', 'select.test.tsx', 'select-portal.test.tsx', 'badge.tsx']) {
+        writeFileSync(path.join(ui, name), 'export {};\n');
+      }
+      expect(readUiModules(root)).toEqual(['badge', 'select']);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });

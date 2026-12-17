@@ -80,6 +80,13 @@ block's `content`, against its type's schema (`parseBlockContent`); that failure
 names the block type and the field, not the file. Either way the build stops before
 it writes a lesson page, so it never emits a half-rendered one.
 
+Beside `lo-config/`, at the course root, an optional `text-integrity-examples.json`
+lists the reviewed teaching examples **guard i** lets through: a wrong letter shown on
+purpose, marked in the text with `<span lang='…' data-example='incorrect'>`. The
+maintainer owns it (`.github/CODEOWNERS`); its rules are in
+`src/guards/text-integrity-examples.ts` and
+[`COURSE_GUIDE.md`](COURSE_GUIDE.md#what-you-may-edit).
+
 ## `public/` — static assets
 
 Copied to the site root untouched. Media mirrors the same `<ordinal>-<type>`
@@ -111,7 +118,7 @@ fixed `BASE_URL`, and that is what makes it work. **Guard c** checks the form;
 | `src/components/`    | **The page shell** — header, LO hero, footer, landing page + lesson rail, the tab UI tabs blocks and exercise sets share (`shell/TabSet.tsx`), audio players, `ui/` primitives.                                                                                                               |
 | `src/config/`        | **The content contract** — Zod schemas, course config (with the `home` setting and its Node reader, `course-json-disk.ts`), UI strings.                                                                                                                                                       |
 | `src/styles/`        | **The theme** — the token chain. See [`DESIGNER.md`](DESIGNER.md).                                                                                                                                                                                                                            |
-| `src/guards/`        | **The eight repo-wide invariant sweeps** (guards b–i; guard a is the Zod schemas in `src/config/` and each engine's `<type>-schema.ts`). `bun run guards`.                                                                                                                                    |
+| `src/guards/`        | **The nine repo-wide invariant sweeps** (guards b–j; guard a is the Zod schemas in `src/config/` and each engine's `<type>-schema.ts`). `bun run guards`.                                                                                                                                     |
 | `src/build/`         | Build-time helpers importable by Vite — prerender HTML, dev-server LO pages, docs→HTML, debug entries, `@source` check, the language map (CLDR resolver, tag collector, dev plugin), the build comparison.                                                                                    |
 | `src/generated/`     | **Generated, git-ignored** — `lang-map.json`, written by `bun run lang:map`. Never edited by hand.                                                                                                                                                                                            |
 | `src/lib/`           | Small shared utilities — asset paths, heading ids, language tagging, reduced motion, scroll-to-top, scroll-spy rules, the icon sprite.                                                                                                                                                        |
@@ -173,12 +180,13 @@ Run by `bun`, outside the Vite bundle. Two rules apply here, and equally to
 - Anything reachable from `vite.config.ts` must avoid `@/…` alias imports — the
   config is bundled before its own `resolve.alias` exists.
 
-| Script                  | Does                                                                                                        |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `scripts/prerender.tsx` | After `vite build`: writes the front page (the landing page, or the one lesson) + one HTML per LO           |
-| `scripts/docs-tree.ts`  | Regenerates the tree in this file (`bun run docs:tree`)                                                     |
-| `scripts/lang-map.ts`   | Before dev, build, lint and test: writes the git-ignored `src/generated/lang-map.json` (`bun run lang:map`) |
-| `scripts/dist-diff.ts`  | Compares two `dist/` folders with asset hashes dropped: the LTR regression check                            |
+| Script                   | Does                                                                                                              |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------- |
+| `scripts/prerender.tsx`  | After `vite build`: writes the front page (the landing page, or the one lesson) + one HTML per LO                 |
+| `scripts/docs-tree.ts`   | Regenerates the tree in this file (`bun run docs:tree`)                                                           |
+| `scripts/lang-map.ts`    | Before dev, build, lint and test: writes the git-ignored `src/generated/lang-map.json` (`bun run lang:map`)       |
+| `scripts/dist-diff.ts`   | Compares two `dist/` folders with asset hashes dropped: the LTR regression check                                  |
+| `scripts/title-audit.ts` | Lists every plain-string title and the language it is read as (RTL spec §8.2), for review; findings never fail it |
 
 ## `docs/` — the written record
 
@@ -209,6 +217,7 @@ is the single source of truth for what is still open.
 | add an exercise engine                           | a new `src/exercises/<type>/`, its key in `EXERCISE_TYPE_KEYS`, two registry entries (`EXERCISE_REGISTRY`, `EXERCISE_CONFIG_SCHEMAS`), a `SHOWCASE_FIXTURES` card and its `EXERCISE_INSTRUCTIONS` copy |
 | change what an exercise config accepts           | the engine's `<type>-schema.ts`, or `src/config/` for the shared envelope — a **contract** change                                                                                                      |
 | add audio or images                              | `public/`, mirroring the config's ordinal-type names                                                                                                                                                   |
+| mark text in another language                    | a title's segments or a rich-text `<span lang>` — RTL spec §4.3–4.4; the renderer is `src/components/lang/`                                                                                            |
 | change the page chrome                           | `src/components/shell/`                                                                                                                                                                                |
 
 Anything in the second half of that table re-skins or re-shapes **every** course
@@ -279,6 +288,7 @@ as far as the tree is concerned.
     ├── components/
     │   ├── audio/
     │   ├── home/
+    │   ├── lang/
     │   ├── shell/
     │   └── ui/
     ├── config/
@@ -307,6 +317,7 @@ as far as the tree is concerned.
     ├── lib/
     ├── lo/
     │   ├── blocks/
+    │   ├── fixtures/
     │   └── rich-text/
     │       ├── hover/
     │       └── modal/

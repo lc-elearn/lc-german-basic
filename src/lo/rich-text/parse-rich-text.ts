@@ -1,7 +1,7 @@
 /**
  * parse-rich-text.ts — one authored inline-HTML string → `RichTextNode[]`.
  *
- * A CLOSED allowlist with loud failure (spec R2): eight known shapes are accepted and
+ * A CLOSED allowlist with loud failure (spec R2): nine known shapes are accepted and
  * everything else throws. That inversion is the whole safety argument — this parser
  * can never silently mis-render unknown input, because unknown input is an error, so
  * no sanitiser and no `dangerouslySetInnerHTML` are involved anywhere downstream.
@@ -17,6 +17,7 @@
  *
  * Spec: docs/specs/lo-rich-text-modals.md §2, §4, §5, §9.
  */
+import { langInfo } from '../../lib/lang-dir';
 import type { RichTextNode } from './rich-text-nodes';
 
 /** Named entities worth decoding. Anything else is left verbatim — see `decode`. */
@@ -32,8 +33,24 @@ const NAMED_ENTITIES: Readonly<Record<string, string>> = {
 /** Presentational tags the repo bans, mapped to the semantic tag to use instead. */
 const BANNED_TAGS: Readonly<Record<string, string>> = { b: 'strong', i: 'em' };
 
-/** Matches a named, decimal or hexadecimal character reference. */
-const ENTITY_PATTERN = /&(#x[0-9a-f]+|#\d+|[a-z][a-z0-9]*);/gi;
+/**
+ * Matches a named, decimal or hexadecimal character reference. Exported with
+ * `decodeReference` so guard i reads references exactly as this parser decodes them,
+ * never through a second definition (src/guards/text-sweep.ts).
+ */
+export const CHARACTER_REFERENCE = /&(#x[0-9a-f]+|#\d+|[a-z][a-z0-9]*);/gi;
+
+/** What one matched reference (`&#x202E;`) decodes to; an unknown name stays verbatim. */
+export function decodeReference(match: string): string {
+  const reference = match.slice(1, -1);
+  if (reference.startsWith('#x') || reference.startsWith('#X')) {
+    return String.fromCodePoint(Number.parseInt(reference.slice(2), 16));
+  }
+  if (reference.startsWith('#')) {
+    return String.fromCodePoint(Number.parseInt(reference.slice(1), 10));
+  }
+  return NAMED_ENTITIES[reference.toLowerCase()] ?? match;
+}
 
 /**
  * Decode character references in authored text.
@@ -44,15 +61,7 @@ const ENTITY_PATTERN = /&(#x[0-9a-f]+|#\d+|[a-z][a-z0-9]*);/gi;
  * literal `&lt;` instead of being decoded twice into `<`.
  */
 function decode(text: string): string {
-  return text.replace(ENTITY_PATTERN, (match, reference: string) => {
-    if (reference.startsWith('#x') || reference.startsWith('#X')) {
-      return String.fromCodePoint(Number.parseInt(reference.slice(2), 16));
-    }
-    if (reference.startsWith('#')) {
-      return String.fromCodePoint(Number.parseInt(reference.slice(1), 10));
-    }
-    return NAMED_ENTITIES[reference.toLowerCase()] ?? match;
-  });
+  return text.replace(CHARACTER_REFERENCE, decodeReference);
 }
 
 /** One parsed tag: its name, attributes, and which of the three forms it took. */
@@ -65,17 +74,68 @@ export interface Tag {
   readonly end: number;
 }
 
-/** Matches one attribute: quoted value, or bare name with no value. */
-const ATTRIBUTE_PATTERN = /([a-z][a-z0-9-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/gi;
+/**
+ * Matches one attribute at a given position (sticky): whitespace first, then a name,
+ * then optionally `=` and a quoted or unquoted value. Every attribute must be one whole
+ * match, so a stray character (`@data-example`, `'fa'data-example`, a lone `=`) cannot be
+ * skipped over: anything left unmatched is a malformed attribute.
+ */
+const ATTRIBUTE_TOKEN = /\s+([a-z][a-z0-9-]*)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/iy;
+
+/**
+ * Attributes that decide a span's language or a guard exemption (RTL spec §8.1). Written
+ * twice, the later one would silently win, so a repeat of either is an error.
+ */
+const SINGLE_ATTRIBUTES = new Set(['lang', 'data-example']);
+
+/** The one value `data-example` takes, and the only tag it may sit on (RTL spec §8.1). */
+export const DATA_EXAMPLE = 'incorrect';
 
 /** Parse the attribute section of a tag into a lowercased-key map. */
-function parseAttributes(source: string): Readonly<Record<string, string>> {
+function parseAttributes(
+  source: string,
+  name: string,
+  fail: (message: string) => never,
+): Readonly<Record<string, string>> {
   const attributes: Record<string, string> = {};
-  for (const match of source.matchAll(ATTRIBUTE_PATTERN)) {
-    const [, name, doubleQuoted, singleQuoted, bare] = match;
-    attributes[name.toLowerCase()] = decode(doubleQuoted ?? singleQuoted ?? bare ?? '');
+  let position = 0;
+  while (source.slice(position).trim() !== '') {
+    ATTRIBUTE_TOKEN.lastIndex = position;
+    const match = ATTRIBUTE_TOKEN.exec(source);
+    if (match === null) {
+      fail(`<${name}> has a malformed attribute at «${source.slice(position).trim()}»`);
+    }
+    position = ATTRIBUTE_TOKEN.lastIndex;
+    const [, rawName, doubleQuoted, singleQuoted, bare] = match;
+    const key = rawName.toLowerCase();
+    if (SINGLE_ATTRIBUTES.has(key) && Object.hasOwn(attributes, key)) {
+      fail(`<${name}> repeats ${key}: write it once`);
+    }
+    const raw = doubleQuoted ?? singleQuoted ?? bare;
+    // The exemption marker is compared as typed: an encoded spelling is not the value.
+    if (key === 'data-example' && raw !== DATA_EXAMPLE) {
+      fail(`<${name}> data-example takes only the value '${DATA_EXAMPLE}', typed as is`);
+    }
+    attributes[key] = decode(raw ?? '');
   }
   return attributes;
+}
+
+/**
+ * `data-example` belongs on a language span and nowhere else (RTL spec §8.1). Checked
+ * here, in the one tag reader both parsers share, so no tag can ignore it silently.
+ */
+function assertExamplePlacement(
+  name: string,
+  attributes: Readonly<Record<string, string>>,
+  fail: (message: string) => never,
+): void {
+  if (!Object.hasOwn(attributes, 'data-example')) return;
+  if (name === 'span' && Object.hasOwn(attributes, 'lang')) return;
+  fail(
+    `data-example goes only on a language span, not on <${name}>: ` +
+      `write <span lang='…' data-example='${DATA_EXAMPLE}'>`,
+  );
 }
 
 /**
@@ -108,16 +168,16 @@ export function readTag(html: string, start: number, fail: (message: string) => 
   }
   if (index >= html.length) fail(`unclosed tag <${name}> — no ">" found`);
 
-  const body = html.slice(bodyStart, index).trim();
+  // Leading whitespace is kept: it is what separates the name from the first attribute.
+  const body = html.slice(bodyStart, index).trimEnd();
+  if (isClosing && body.trim() !== '') {
+    fail(`a closing tag takes no attributes: </${name}${body}>`);
+  }
   const isSelfClosing = body.endsWith('/');
+  const attributes = parseAttributes(isSelfClosing ? body.slice(0, -1) : body, name, fail);
+  assertExamplePlacement(name, attributes, fail);
 
-  return {
-    name,
-    attributes: parseAttributes(isSelfClosing ? body.slice(0, -1) : body),
-    isClosing,
-    isSelfClosing,
-    end: index + 1,
-  };
+  return { name, attributes, isClosing, isSelfClosing, end: index + 1 };
 }
 
 /**
@@ -257,6 +317,36 @@ function makeAudio(
   return label === undefined || label === ''
     ? { kind: 'audio', soundFile }
     : { kind: 'audio', soundFile, label };
+}
+
+/** Build the node for a language `<span lang>` (RTL spec §4.4). */
+function makeLangSpan(
+  attributes: Readonly<Record<string, string>>,
+  children: readonly RichTextNode[],
+  fail: (message: string) => never,
+): RichTextNode {
+  const lang = attributes.lang.trim();
+  if (lang === '') fail("<span lang> needs a language tag, e.g. <span lang='ar'>");
+  const others = Object.keys(attributes).filter(
+    (name) => name !== 'lang' && name !== 'data-example',
+  );
+  if (others.length > 0) {
+    fail(
+      `<span lang='${lang}'> takes only lang, not ${others.join(', ')}: put a hover term ` +
+        'or an audio icon inside it, not on it',
+    );
+  }
+  try {
+    langInfo(lang);
+  } catch (error) {
+    fail((error as Error).message);
+  }
+  const example = attributes['data-example'];
+  if (example === undefined) return { kind: 'lang', lang, children };
+  if (example !== DATA_EXAMPLE) {
+    fail(`<span lang='${lang}'> data-example takes only the value '${DATA_EXAMPLE}'`);
+  }
+  return { kind: 'lang', lang, example: DATA_EXAMPLE, children };
 }
 
 /** An open element awaiting its closing tag. */
@@ -399,6 +489,15 @@ export function parseRichText(html: string, source?: string): readonly RichTextN
         });
         break;
       case 'span':
+        // A language span is not a control, so it may sit inside one (RTL spec §4.4).
+        if (tag.attributes.lang !== undefined) {
+          stack.push({
+            name: 'span',
+            children: [],
+            close: (children) => makeLangSpan(tag.attributes, children, fail),
+          });
+          break;
+        }
         assertNotInsideControl(stack, tag, fail);
         stack.push({
           name: 'span',
@@ -416,7 +515,7 @@ export function parseRichText(html: string, source?: string): readonly RichTextN
         if (HEADING_TAGS.has(tag.name)) fail(`<${tag.name}>: ${HEADING_PLACE}`);
         fail(
           `<${tag.name}> is not in the rich-text allowlist ` +
-            '(strong, em, br, a.modal-link, span[data-audio])',
+            '(strong, em, br, a.modal-link, a[href], span[lang], span.hover-term, span[data-audio])',
         );
     }
 

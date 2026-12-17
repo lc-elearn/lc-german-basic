@@ -40,3 +40,20 @@ describe('phrase-reorder.css', () => {
     expect(rule(`${PROMPTED} .phrase-reorder-token`, wide)).toContain('grid-column: auto;');
   });
 });
+
+// RTL PR 4 (C9, spec §6.5): a phrase is course content, so its text starts at the
+// button's start edge, which is the left in LTR and the right under `dir="rtl"`.
+describe('phrase-reorder.css logical alignment', () => {
+  test('a phrase button aligns its text to the start edge', () => {
+    expect(rule('.phrase-reorder-token', css)).toContain('text-align: start;');
+  });
+});
+
+// Validate run, 2026-12-10: the position number was --muted-foreground on its
+// primary-tinted chip, 4.31:1 in dark mode (axe: #b9c1cb on #475459). Full --foreground
+// clears AA in both themes.
+describe('the position number', () => {
+  test('is written in --foreground, not the muted grey', () => {
+    expect(rule('.phrase-reorder-index', css)).toContain('color: var(--foreground);');
+  });
+});

@@ -4,6 +4,7 @@
  * throws rather than degrading. Spec: docs/specs/lo-rich-text-modals.md §2, §4, §11.
  */
 import { describe, expect, test } from 'vitest';
+import { UNRESOLVABLE_LANG } from '../../lib/unresolvable-lang';
 import { parseRichText } from './parse-rich-text';
 
 describe('plain text', () => {
@@ -334,5 +335,179 @@ describe('interactive nesting', () => {
 
   test('still accepts controls side by side', () => {
     expect(parseRichText(`${LINK}a</a> ${HOVER}b</span>${AUDIO}`)).toHaveLength(4);
+  });
+});
+
+describe('<span lang>', () => {
+  test('parses a language span', () => {
+    expect(parseRichText("a <span lang='ar'>نص</span>")).toEqual([
+      { kind: 'text', value: 'a ' },
+      { kind: 'lang', lang: 'ar', children: [{ kind: 'text', value: 'نص' }] },
+    ]);
+  });
+
+  test('nests, so English inside Arabic inside English works', () => {
+    const [, outer] = parseRichText("x <span lang='ar'>ع <span lang='en'>E</span></span>");
+    expect(outer).toMatchObject({
+      kind: 'lang',
+      lang: 'ar',
+      children: [{ kind: 'text' }, { kind: 'lang', lang: 'en' }],
+    });
+  });
+
+  test('holds other rich text inside it', () => {
+    const [node] = parseRichText("<span lang='ar'><strong>ع</strong></span>");
+    expect(node).toMatchObject({ kind: 'lang', children: [{ kind: 'strong' }] });
+  });
+
+  test.each([
+    ["<span lang=''>x</span>", 'needs a language tag'],
+    ["<span lang='ar' class='x'>x</span>", 'only lang'],
+    ["<span lang='ar' data-audio='a.mp3'></span>", 'only lang'],
+    [`<span lang='${UNRESOLVABLE_LANG}'>x</span>`, 'bun run lang:map'],
+  ])('rejects %s', (html, message) => {
+    expect(() => parseRichText(html, 'lo-config/x.json')).toThrow(message);
+    expect(() => parseRichText(html, 'lo-config/x.json')).toThrow('lo-config/x.json');
+  });
+
+  test('is not a control: a language span may sit inside a link', () => {
+    expect(() =>
+      parseRichText("<a href='https://x.org'><span lang='ar'>ع</span></a>"),
+    ).not.toThrow();
+  });
+
+  test('names span[lang] in the allowlist message', () => {
+    expect(() => parseRichText('<u>x</u>')).toThrow('span[lang]');
+  });
+});
+
+describe("data-example='incorrect' (RTL spec §8.1)", () => {
+  const MARKED = { kind: 'lang', lang: 'fa', example: 'incorrect' };
+
+  test.each([
+    ["<span lang='fa' data-example='incorrect'>x</span>"],
+    ['<span data-example="incorrect" lang="fa">x</span>'],
+    ["<span  lang = 'fa'   data-example = 'incorrect' >x</span>"],
+    ['<span lang=fa data-example=incorrect>x</span>'],
+    ["<span lang='fa' DATA-EXAMPLE='incorrect'>x</span>"],
+  ])('marks a language span: %s', (html) => {
+    expect(parseRichText(html)).toEqual([{ ...MARKED, children: [{ kind: 'text', value: 'x' }] }]);
+  });
+
+  test('leaves an unmarked span with no example key, so nothing is exempted by default', () => {
+    const [node] = parseRichText("<span lang='fa'>x</span>");
+    expect(node).not.toHaveProperty('example');
+  });
+
+  test('marks a nested span without marking its parent', () => {
+    const [outer] = parseRichText(
+      "<span lang='ar'>a <span lang='fa' data-example='incorrect'>b</span></span>",
+    );
+    expect(outer).not.toHaveProperty('example');
+    expect(outer).toMatchObject({ children: [{ kind: 'text' }, MARKED] });
+  });
+
+  test('parses a marked span inside a marked span (guard i rejects it, not the parser)', () => {
+    const html =
+      "<span lang='fa' data-example='incorrect'>a <span lang='fa' data-example='incorrect'>b</span></span>";
+    expect(parseRichText(html)).toMatchObject([{ ...MARKED, children: [{}, MARKED] }]);
+  });
+
+  test.each([
+    ["<span lang='fa' data-example='correct'>x</span>"],
+    ["<span lang='fa' data-example=''>x</span>"],
+    ["<span lang='fa' data-example>x</span>"],
+    ["<span lang='fa' data-example='INCORRECT'>x</span>"],
+    ["<span lang='fa' data-example='incorrect '>x</span>"],
+  ])('rejects any value but exactly incorrect: %s', (html) => {
+    expect(() => parseRichText(html, 'lo-config/x.json')).toThrow(
+      "data-example takes only the value 'incorrect'",
+    );
+  });
+
+  test.each([
+    ["<span lang='fa' data-example='incorrect' data-example='incorrect'>x</span>", 'data-example'],
+    ["<span lang='fa' data-example='incorrect' data-example='x'>x</span>", 'data-example'],
+    ["<span lang='en' lang='fa' data-example='incorrect'>x</span>", 'lang'],
+  ])('rejects a repeated lang or data-example: %s', (html, name) => {
+    expect(() => parseRichText(html, 'lo-config/x.json')).toThrow(`repeats ${name}`);
+  });
+
+  test.each([
+    ["<span data-example='incorrect'>x</span>", '<span>'],
+    ["<strong data-example='incorrect'>x</strong>", '<strong>'],
+    ["<em data-example='incorrect'>x</em>", '<em>'],
+    ["a<br data-example='incorrect'/>b", '<br>'],
+    ["<a href='https://x.org' data-example='incorrect'>x</a>", '<a>'],
+    ["<a class='modal-link' data-modal-target='m' data-example='incorrect'>x</a>", '<a>'],
+    ["<span class='hover-term' data-hover-target='h' data-example='incorrect'>x</span>", '<span>'],
+    ["<span data-audio='a.mp3' data-example='incorrect'></span>", '<span>'],
+  ])('rejects data-example on anything but a language span: %s', (html, tag) => {
+    expect(() => parseRichText(html, 'lo-config/x.json')).toThrow(
+      `data-example goes only on a language span, not on ${tag}`,
+    );
+  });
+});
+
+describe('attribute syntax: malformed markup cannot make or lose an exemption (Codex, CP1–2)', () => {
+  test.each([
+    ["<span lang='fa' @data-example='incorrect'>x</span>"],
+    ["<span lang='fa'data-example='incorrect'>x</span>"],
+    ["<span lang='fa' data-example='incorrect' = >x</span>"],
+    ["<span lang='fa' data-example='incorrect' 'stray'>x</span>"],
+    ['<span lang="fa" data-example="incorrect"x>x</span>'],
+  ])('rejects malformed attributes: %s', (html) => {
+    expect(() => parseRichText(html, 'lo-config/x.json')).toThrow('malformed attribute');
+  });
+
+  test('rejects a doubled = : the value read is "=", not incorrect', () => {
+    expect(() => parseRichText("<span lang='fa' data-example=='incorrect'>x</span>")).toThrow(
+      "data-example takes only the value 'incorrect'",
+    );
+  });
+
+  test.each([
+    ["<span lang='fa'>x</span lang='fa' data-example='incorrect'>"],
+    ["<span lang='fa'>x</span data-example='incorrect'>"],
+    ["<strong>x</strong class='a'>"],
+  ])('rejects attributes on a closing tag: %s', (html) => {
+    expect(() => parseRichText(html, 'lo-config/x.json')).toThrow('closing tag');
+  });
+
+  test.each([
+    ["<span lang='fa' data-example='&#105;ncorrect'>x</span>"],
+    ["<span lang='fa' data-example='&#x69;ncorrect'>x</span>"],
+    ["<span lang='fa' data-example='in&#99;orrect'>x</span>"],
+  ])('takes the value incorrect only as typed, never encoded: %s', (html) => {
+    expect(() => parseRichText(html, 'lo-config/x.json')).toThrow(
+      "data-example takes only the value 'incorrect'",
+    );
+  });
+
+  test.each([
+    ["<span\tlang='fa'\ndata-example='incorrect'  >x</span>"],
+    ['<span DATA-EXAMPLE=incorrect LANG=fa>x</span>'],
+    ['<span lang = "fa" data-example = \'incorrect\'>x</span>'],
+  ])('keeps legitimate attribute syntax: %s', (html) => {
+    expect(parseRichText(html)).toMatchObject([{ kind: 'lang', example: 'incorrect' }]);
+  });
+
+  test('keeps the rest of the grammar: unquoted values, bare names, self-closing tags', () => {
+    expect(parseRichText('a<br/>b<br />c')).toHaveLength(5);
+    expect(
+      parseRichText('<a class=modal-link data-modal-target=m>p</a> <a href=https://x.org/a>l</a>'),
+    ).toMatchObject([{ kind: 'modalLink', target: 'm' }, {}, { kind: 'link' }]);
+    expect(parseRichText("<span data-audio='a.mp3' data-audio-label='L'/>")).toMatchObject([
+      { kind: 'audio' },
+    ]);
+  });
+
+  test('still decodes character references in authored text and other attributes', () => {
+    expect(parseRichText("<span lang='fa' data-example='incorrect'>&#1610;</span>")).toEqual([
+      { kind: 'lang', lang: 'fa', example: 'incorrect', children: [{ kind: 'text', value: 'ي' }] },
+    ]);
+    expect(parseRichText("<a href='https://x.org/?a=1&amp;b=2'>l</a>")).toMatchObject([
+      { kind: 'link', href: 'https://x.org/?a=1&b=2' },
+    ]);
   });
 });

@@ -1,8 +1,10 @@
 # Right-to-left support, Arabic first — design
 
 **Date:** 2026-12-08 · **Status:** architecture approved in principle (Ped, 2026-12-09);
-PR 1 approved, implemented and in review as
-[PR 204](https://github.com/lc-elearn/lc-base-template/pull/204). Every later PR,
+PR 1 approved, implemented and merged 2026-12-10 as
+[PR 204](https://github.com/lc-elearn/lc-base-template/pull/204) (`16d1356`); PR 2 merged
+2026-12-11 (PR 209), PR 3 2026-12-12 (PR 211) and PR 4 2026-12-13 (PR 213, `main`
+`8113740`; TODO E67). PR 5 merged 2026-12-14 (PR 217, `main` `00b62c4`; TODO E67). Every later PR,
 publishing, M2 and M3 still need Ped's separate go-ahead (§14.6). · **Checked at:** `main` `2072b0f` · **TODO:** E67 (added 2026-12-09) · **Builds on:**
 [`../process/2026-12-08-rtl-review.md`](../process/2026-12-08-rtl-review.md) (the
 code-verified review: risks R1–R14, proposals P1–P10, decisions D1–D11) and
@@ -88,7 +90,8 @@ other language.
 ## 3. Out of scope for release 1
 
 - Typed input in RTL: text-entry, inline-gap, typed-transform, dictation, conjugation,
-  their grading and feedback (review P8, R1's `useHangUnder`). Release 2.
+  their grading and feedback (review P8, R1's `useHangUnder`). Release 2. Their keyboard
+  and input-direction requirement is already specified (§6.6).
 - The engines no old lesson uses: select, inline-choice, drag-fill-gaps, word-spot,
   reading. They stay LTR-only until a course needs them; §5.5 makes that safe.
 - A translated or mirrored interface; a dialect switch (ROADMAP item 7).
@@ -226,7 +229,13 @@ resolveLanguage(tag: string): { ok: true; tag: string; script: string; dir: 'ltr
   `navLabel`; block, exercise and exercise-set titles; modal and hover-card titles;
   `courseTitle`, `landingCopy.heading` and `landingCopy.subheading` (D10).
 - **Rendering:** one shared renderer (`<span lang dir>` per segment that needs it), used by
-  every DOM consumer.
+  every DOM consumer. Inside a flex box (the header brand, the tab dropdown, the debug
+  jump menu) a segmented title is wrapped in one `<span>`, so the box's gap never splits
+  its segments (`TitleRun`, `src/components/lang/TitleText.tsx`); a plain string renders
+  as before. _(PR 2, after Codex's review.)_
+- **Popup titles (PR 2):** a plain-string modal or hover-card title keeps the legacy
+  reading, its popup's `lang`, so no existing popup changes; a segmented one follows the
+  rule above (`src/config/title-schema.ts`).
 - **Fonts:** an Arabic segment inside a Feijoa heading falls back to the Arabic font by
   `lang` (§7), never to whatever the device has.
 
@@ -241,7 +250,10 @@ English text <span lang="ar">نص عربي <span lang="en">embedded English</spa
 - `lang` is required; the only other attribute allowed is `data-example='incorrect'`
   (§8.1). A span with no `lang`, any other attribute, or a `lang` that does
   not resolve (§4.1's first and third outcomes) fails validation with the file path, as
-  every bad tag does today. Single quotes keep JSON readable.
+  every bad tag does today. Single quotes keep JSON readable. **PR 2 ships the span
+  without `data-example`:** it arrives with guard i in PR 3 (§10), and until then it is
+  rejected like any other attribute. An audio player (`data-audio-player`) takes no
+  `lang` either: it is not a language span, so the language goes on the text around it.
 - Spans nest, so English inside Arabic inside English works.
 - It renders `<span lang dir>` with `dir` per §4.2, so its contents are isolated from the
   text around them. No `<bdi>` typed by authors, no control characters (§8.1).
@@ -294,7 +306,7 @@ copy from it. `sync-from-template` says so.
   `public/`. It assembles the profile in a separate build directory and writes its output
   to its own folder. The loader keeps its literal `/lo-config` globs (hard constraints 1
   and 2 untouched); the mechanism is the implementation plan's, within those constraints.
-- Every guard (a–i) runs against each profile's content, not only the root's.
+- Every guard (a–j) runs against each profile's content, not only the root's.
 - CI runs both profiles through the existing gate, in the existing deploy-base variants
   (relative `./` served from a folder, and `BASE_URL=/course/`) and with `DEBUG=1`.
 - The RTL site's address under the template's Pages site (for example
@@ -375,7 +387,8 @@ point. Approving this spec does not approve publishing.
 ### 6.1 Release-1 engines and blocks
 
 The old lessons' needs ([`RIGHT-TO-LEFT.md`](../process/RIGHT-TO-LEFT.md), "Exercises")
-pick the engines. All six already accept audio.
+pick the engines. All six already accept audio. Every engine and block PR keeps to the
+keyboard rules in §6.6 (logical DOM order, native tabbing, direction scoped to content).
 
 | Engine         | Wave | Where `dir` goes                         | RTL-specific work                                                                                                   |
 | -------------- | ---- | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
@@ -386,15 +399,15 @@ pick the engines. All six already accept audio.
 | radio-quiz     | 5    | question and options                     | the radio at the option's start; audio prompt; D2 slot                                                              |
 | memory-match   | 5    | card text                                | the badge's `right:` decided as chrome or content                                                                   |
 
-| Block or page                       | Wave | RTL-specific work                                                                                     |
-| ----------------------------------- | ---- | ----------------------------------------------------------------------------------------------------- |
-| Text block, rich text               | 2    | language span (§4.4); `pl-5` and `border-l-4` to logical; tables; lists                               |
-| Vocabulary block                    | 2    | sort parity between prerender and browsers (R4); the hide-language toggle; letter headings; row audio |
-| Media, listen-along, tabs           | 2    | transcript RTL; scrubber and player controls stay LTR chrome; tab labels as segments                  |
-| Modals, hover cards                 | 2    | `dir` from their own `lang` (P5); titles as segments                                                  |
-| Sources, outcomes                   | 2    | English chrome; titles isolated                                                                       |
-| Landing page, header, listings      | 1    | segments (D10); Feijoa falls back by `lang`                                                           |
-| Exercise sets, accordions, sections | 1–2  | titles as segments; nav labels                                                                        |
+| Block or page                       | Wave | RTL-specific work                                                                                      |
+| ----------------------------------- | ---- | ------------------------------------------------------------------------------------------------------ |
+| Text block, rich text               | 2    | language span (§4.4); `pl-5` and `border-l-4` to logical (already so, PR 4's inventory); tables; lists |
+| Vocabulary block                    | 2    | sort parity between prerender and browsers (R4); the hide-language toggle; letter headings; row audio  |
+| Media, listen-along, tabs           | 2    | transcript RTL; scrubber and player controls stay LTR chrome; tab labels as segments                   |
+| Modals, hover cards                 | 2    | `dir` from their own `lang` (P5); titles as segments                                                   |
+| Sources, outcomes                   | 2    | English chrome; titles isolated                                                                        |
+| Landing page, header, listings      | 1    | segments (D10); Feijoa falls back by `lang`                                                            |
+| Exercise sets, accordions, sections | 1–2  | titles as segments; nav labels                                                                         |
 
 ### 6.2 The result slot (D2)
 
@@ -442,7 +455,54 @@ Course-content code moves to start and end (`ms-`, `ps-`, `border-s-`, `text-sta
 `inset-inline-*`). A new guard rejects physical sides in `src/exercises/**` and
 `src/lo/**`, with an allowlist whose every entry gives its reason (centring with
 `left: 50%` is not a side). English chrome, such as the right-aligned exercise footer, is
-not course content and stays as it is.
+not course content and stays as it is. **Built in PR 4** (merged 2026-12-13 as PR 213) as guard j: its rule, its limits
+and its eleven exceptions are in the
+[PR 4 plan](../process/2026-12-12-rtl-pr4-plan.md#guard-j-the-rule) and
+`src/guards/logical-properties-allowlist.ts`. It puts no `dir` anywhere, so nothing
+renders right to left yet.
+
+### 6.6 Keyboard order and input direction
+
+**Requirement** (Ped, 11 Dec 2026). This is the single statement of it; tracking entries
+link here. It binds every engine and block PR that touches RTL content, and its
+acceptance checks below apply to the typed-answer engines (text-entry, inline-gap,
+typed-transform, dictation, conjugation), which are out of release 1 (§3).
+
+| Status      | State on 11 Dec 2026                                                                                                                                                               |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Specified   | yes: this section                                                                                                                                                                  |
+| Implemented | no: no engine has been changed for it, and no typed-answer engine is in `RTL_SUPPORTED` (§5.5)                                                                                     |
+| Verified    | no: none of checks 1–6 has been run. PR 2's language segments and spans mark language only; they say nothing about focus order or input direction and satisfy none of these checks |
+
+- **Focus follows logical reading order.** In an Arabic or Persian sentence with several
+  blanks, Tab visits the blanks in authored sentence order: normally right to left on
+  each line, continuing through wrapped lines. Shift+Tab follows the reverse sequence.
+- **Native browser tabbing.** Controls stay in logical DOM order and their visual layout
+  agrees with it. Authored arrays are never reversed, positive `tabindex` values are not
+  used, and Tab is never intercepted merely because content is RTL.
+- **Direction is scoped to the content it belongs to.** An RTL course does not reverse
+  the whole interface or every control in an exercise. English instructions and interface
+  controls keep their behaviour. A mixed-language exercise follows each passage's own
+  logical sequence.
+- **Input direction follows the expected answer.** An Arabic or Persian answer field is
+  RTL; an English translation field is LTR, even inside an RTL exercise. Language, text
+  direction and focus order are separate concerns, each set on its own.
+- **Native text editing is preserved.** Arrow keys, Home and End, and other editing keys
+  inside inputs are never swapped globally. Any custom navigation inside an exercise
+  widget follows its applicable accessibility pattern and is tested separately.
+
+**Acceptance checks for typed-answer engines.** Each engine's RTL PR adds browser tests
+for 1–5 to the engine-specific class (§9.2); 6 adds the manual half to §9.5.
+
+1. Tab and Shift+Tab visit every blank in logical sentence order.
+2. Focus order stays correct when the sentence wraps at narrow widths.
+3. RTL passages, LTR passages and mixed-language exercises are all covered.
+4. Input direction, accessible names and screen-reader reading order agree with the
+   authored content.
+5. Focus enters and leaves the exercise normally, with no trap; English interface
+   controls keep their intended sequence.
+6. Verified in Chromium, Firefox and WebKit, and native keyboard and screen-reader
+   behaviour is part of manual language acceptance (§9.5).
 
 ## 7. Typography
 
@@ -580,6 +640,15 @@ language**, never by the course's language alone:
      in its pull request.
 - Marks shown alone keep the existing rule: on the dotted circle ◌ or a no-break space.
 
+**Built in PR 3** (merged 2026-12-12 as PR 211): as proposed, with the details the
+guard spec records in its §7
+([`2026-11-12-text-integrity-guard-design.md`](2026-11-12-text-integrity-guard-design.md#7-rtl-additions-rtl-pr-3-2026-12-12)).
+An entry in `text-integrity-examples.json` names the field by JSON pointer and the
+span's `lang` as well as the exact text, the rule and the reason, plus an `occurrence`
+when one field holds the same marked text twice. The guard reads each field's language
+from a text-field map checked against the rendered views; Russian keeps its stress-mark
+coverage through a recorded exception (`RU_LEGACY_RULE_4`).
+
 ### 8.2 Existing non-English strings
 
 When the segment type lands, existing strings in the new fields are audited: the
@@ -587,6 +656,16 @@ template's own `course.json` (its heading `Bienvenido` is Spanish, untagged toda
 3.1.2 gap) is migrated to segments, and each course repo gets the list of its strings to
 review at its next template update. Same-script languages (Spanish in an English field)
 cannot be detected by script, so this audit is a human review of a listed set of fields.
+
+**Done in PR 2:** `bun scripts/title-audit.ts` (`src/build/title-audit.ts`) lists every
+plain-string value of the twelve title fields, found by schema position, with how each
+is read: English; a popup's own `lang`; or, for a hover card with no `lang`, inherited
+from each place its term is used (the card renders inline, inside the term's language
+span), which the list flags for usage review rather than calling English. What it lists
+never fails it; a file it cannot read or parse does. Reviewing the template's list, a
+person identified `Bienvenido` as needing a tag; it is now
+`[{ "text": "Bienvenido", "lang": "es" }]`. A course runs it at its next template update
+([`docs/TOOLING.md`](../TOOLING.md), "Title audit").
 
 ### 8.3 The migration tool (M3)
 
@@ -647,7 +726,7 @@ Each patch can be accepted on its own. Nothing changes without `--write`.
   | Class                | Runs on                                     | What it holds                                                                                                                                                  |
   | -------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
   | **Shared behaviour** | both profiles, each on its own content      | pages load and hydrate, home page and listing, section nav, accordions, modals and hover cards, axe in closed and open states, the unmarked-text check, footer |
-  | **Engine-specific**  | every profile where the engine is supported | flows and keyboard paths per engine; in RTL, driven by `RTL_SUPPORTED`, so every engine the profile claims is exercised, and only those                        |
+  | **Engine-specific**  | every profile where the engine is supported | flows and keyboard paths per engine (focus order per §6.6); in RTL, driven by `RTL_SUPPORTED`, so every engine the profile claims is exercised, and only those |
   | **LTR regression**   | the LTR profile, in full                    | every existing spec as it is today, including `select` and drag-fill-gaps                                                                                      |
   | **Negative RTL**     | a fixture outside the profile               | an RTL course naming each unsupported engine fails validation with the expected message (§5.5)                                                                 |
 
@@ -729,15 +808,16 @@ Automated browser tests do not substitute for it.
   recorded beside the result.
 - **Where:** `docs/process/rtl-acceptance-ar.md`, one file per language.
 
-| Check                                            | Role                                    | Name       | State            |
-| ------------------------------------------------ | --------------------------------------- | ---------- | ---------------- |
-| Arabic content; sign-off of D2, D3, D6, D7       | Arabic language reviewer                | unassigned | not yet verified |
-| Font approval, per language                      | maintainer and that language's reviewer | unassigned | not yet verified |
-| NVDA with Firefox and Chrome (Windows)           | accessibility tester                    | unassigned | not yet verified |
-| VoiceOver with Safari (macOS)                    | accessibility tester                    | unassigned | not yet verified |
-| VoiceOver with Safari (iOS)                      | accessibility tester                    | unassigned | not yet verified |
-| TalkBack with Chrome (Android)                   | accessibility tester                    | unassigned | not yet verified |
-| Keyboard-only navigation, three desktop browsers | accessibility tester                    | unassigned | not yet verified |
+| Check                                                                     | Role                                              | Name       | State            |
+| ------------------------------------------------------------------------- | ------------------------------------------------- | ---------- | ---------------- |
+| Arabic content; sign-off of D2, D3, D6, D7                                | Arabic language reviewer                          | unassigned | not yet verified |
+| Font approval, per language                                               | maintainer and that language's reviewer           | unassigned | not yet verified |
+| NVDA with Firefox and Chrome (Windows)                                    | accessibility tester                              | unassigned | not yet verified |
+| VoiceOver with Safari (macOS)                                             | accessibility tester                              | unassigned | not yet verified |
+| VoiceOver with Safari (iOS)                                               | accessibility tester                              | unassigned | not yet verified |
+| TalkBack with Chrome (Android)                                            | accessibility tester                              | unassigned | not yet verified |
+| Keyboard-only navigation, three desktop browsers                          | accessibility tester                              | unassigned | not yet verified |
+| Typed-answer focus order and input direction, §6.6 checks 1–6 (release 2) | accessibility tester and that language's reviewer | unassigned | not yet verified |
 
 Unassigned checks do not block this spec or the implementation; they are outstanding
 release requirements, and testers are assigned before release acceptance. A combination
@@ -753,7 +833,7 @@ time, as the review's did.
 | ---- | --- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------ |
 | 0    | 1   | —          | Resolver, generated language map, run-time lookup, `TARGET_DIR`, `TARGET_SCRIPT`, tests (§4.1, §14)                                      | 0.5–1 day    |
 | 0    | 2   | 1          | Segment type, rich-text span, shared renderer, direction context, `plainText` and `displayText`, every consumer (§4.2–4.5), audit (§8.2) | 2–3 days     |
-| 0    | 3   | 1, 2       | Guard i additions (§8.1)                                                                                                                 | 0.5–1 day    |
+| 0    | 3   | 1, 2       | Guard i additions, and the span's `data-example` attribute (§8.1)                                                                        | 0.5–1 day    |
 | 0    | 4   | —          | Logical properties in content code, and the guard (§6.5)                                                                                 | 1–1.5 days   |
 | 0    | 5   | 1          | `RTL_SUPPORTED` and the load-time gate (§5.5)                                                                                            | 0.5 day      |
 | 1    | 6   | 1, 2, 5    | Profiles, isolated builds, CI for both profiles, guards on profile content (§5.1–5.2)                                                    | 1.5–2.5 days |
@@ -767,9 +847,18 @@ time, as the review's did.
 | 5    | 14  | all        | Author guidance (COURSE_GUIDE, CONTRIBUTING, `add-lo` and `sync-from-template` skills), ROADMAP item 1 to a pointer                      | 0.5–1 day    |
 | —    | —   | all of M1  | Publishing the RTL site, after Ped's go-ahead (§5.6)                                                                                     | 0.5 day      |
 
-About 16–25 working days to M1. Each PR gets its own implementation plan. The "Needs"
-column lists the PRs each one builds on (§14.3); only PR 4 needs none. PR 1's plan is
-[`docs/process/2026-12-08-rtl-pr1-plan.md`](../process/2026-12-08-rtl-pr1-plan.md). After M1: Ped's review, manual acceptance (M2), then M3
+Engine PRs keep to §6.6's keyboard rules; the typed-answer engines, release 2, get
+their own waves, each with §6.6's checks. About 16–25 working days to M1. Each PR gets
+its own implementation plan. The "Needs" column lists the PRs each one builds on (§14.3); only PR 4 needs none. PR 1's plan is
+[`docs/process/2026-12-08-rtl-pr1-plan.md`](../process/2026-12-08-rtl-pr1-plan.md); PR 2's is
+[`docs/process/2026-12-10-rtl-pr2-plan.md`](../process/2026-12-10-rtl-pr2-plan.md)
+(revision 3, `a6046b9`, approved by Ped 2026-12-10); PR 4's is
+[`docs/process/2026-12-12-rtl-pr4-plan.md`](../process/2026-12-12-rtl-pr4-plan.md)
+(revision 2, approved by Ped 2026-12-13 after Codex's review; merged the same day as PR 213), which estimated 3–4.5
+working days against the table's 1–1.5; PR 5's is
+[`docs/process/2026-12-13-rtl-pr5-plan.md`](../process/2026-12-13-rtl-pr5-plan.md)
+(revision 2, approved by Ped 2026-12-13 after Codex's review), which estimated 1–1.5
+working days against the table's 0.5. After M1: Ped's review, manual acceptance (M2), then M3
 with its own approval (migration tool 1–2 days, plus the lessons).
 
 ## 11. Open items
@@ -783,6 +872,7 @@ with its own approval (migration tool 1–2 days, plus the lessons).
 | Whether `video/test.mp4` is lesson content                                        | Ped                                            | M3                       |
 | Overrides inside plain-string engine fields (an English word in an Arabic option) | Arabic language reviewer, if a lesson needs it | nothing in release 1     |
 | D4, D5, D9                                                                        | Arabic language reviewer                       | release 2                |
+| Typed-answer engines' RTL waves; §6.6 checks 1–6 met and verified                 | Ped, then accessibility tester                 | release 2                |
 
 ## 12. The review's risks, and where each is handled
 

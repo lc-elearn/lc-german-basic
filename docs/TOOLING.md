@@ -69,8 +69,8 @@ to strongest:
    "Coverage") + `build`, then `test:e2e` in four browser jobs ("Browser tests"), on
    every PR to `main` and every push to `main`.
    The unbypassable wall: a
-   `--no-verify` commit still fails here before merge. (All nine guards run inside
-   `test`: b–i as the `src/guards/` sweeps, a through its colocated schema tests.)
+   `--no-verify` commit still fails here before merge. (All ten guards run inside
+   `test`: b–j as the `src/guards/` sweeps, a through its colocated schema tests.)
 
 Layer 1 is the carrot; layers 2–4 are the stick.
 
@@ -115,8 +115,10 @@ Layer 1 is the carrot; layers 2–4 are the stick.
 - **`bun run guards` — the fast subset** (`vitest run src/guards`). The guards are
   ordinary Vitest tests, so `bun run test` already enforces every one of them; this is
   the quick check you run before committing when you only want to know whether you broke a repo-wide
-  invariant. It runs in about a second against the full suite's ~10s; how many tests it
-  holds is in the header of [`docs/process/TODO.md`](process/TODO.md).
+  invariant. Measured 2026-12-13: about 10 s of wall time, about 1.6 s of it test time,
+  against the full suite's about 15 s (about 7.5 s of test time); most of a run is
+  start-up (the language map, then Vitest loading the modules), so what it buys is a
+  narrower failure more than a shorter wait. How many tests it holds is in the header of [`docs/process/TODO.md`](process/TODO.md).
   - **Why a path glob and not a list:** every guard's scanner module lives in
     `src/guards/`, so a new guard joins the script the moment its file exists. A
     hand-maintained list is the thing that silently goes stale — the same argument
@@ -126,7 +128,7 @@ Layer 1 is the carrot; layers 2–4 are the stick.
     enforced at runtime rather than by a sweep. Its contract tests are colocated unit
     tests of the schemas (`src/config/lo-schema.test.ts`), and every LO on disk is
     parsed end-to-end by `lo-rich-text.test.ts`, which loads them all through
-    `loadLo`. `bun run test` covers both; `bun run guards` covers the eight sweeps.
+    `loadLo`. `bun run test` covers both; `bun run guards` covers the nine sweeps.
   - **No separate CI step, on purpose.** CI runs `bun run test:coverage`, the whole
     suite and a strict superset — a `guards` step would run the same tests a second time
     for no extra signal.
@@ -310,15 +312,51 @@ is too low`, and the guard fails closed, so every Claude edit was blocked — an
   the prerender pass will later write — see _Dev-server LO pages_ below.
 - **Rejected:** Create-React-App (deprecated), Webpack (slower, heavier config).
 
-### Bundle budget — JS < 140 kB, CSS < 19 kB gzipped _(decisions 2026-10-05, 2026-10-06, 2026-10-07, 2026-10-08, 2026-10-13)_
+### Bundle budget — JS < 141 kB, CSS < 19 kB gzipped _(decisions 2026-10-05, 2026-10-06, 2026-10-07, 2026-10-08, 2026-10-13, 2026-12-11)_
 
 **This is the one place the budget is written down.** Every other doc and comment that
 needs the number points here rather than restating it.
 
-| Asset        | Budget (gzipped) | Measured 2026-11-13 | Headroom |
-| ------------ | ---------------- | ------------------- | -------- |
-| `main-*.js`  | **< 140 kB**     | 137.46 kB           | 2.54 kB  |
-| `main-*.css` | **< 19 kB**      | 18.08 kB            | 0.92 kB  |
+| Asset                                                  | Budget (gzipped) | Measured 2026-12-13 | Headroom |
+| ------------------------------------------------------ | ---------------- | ------------------- | -------- |
+| `main-*.js`                                            | **< 141 kB**     | 140.36 kB           | 0.64 kB  |
+| `main-*.css`                                           | **< 19 kB**      | 18.67 kB            | 0.33 kB  |
+| `lo-schema-*.js`, the shared chunk every page preloads | tracked, no cap  | 44.23 kB            | —        |
+
+**How it is measured:** the gzip size Vite prints for a plain `bun run build` (default
+base, no `DEBUG`). Compare two builds made the same way, with the same toolchain, on the
+same day; record `main` and the shared preloaded chunk together, since every page loads
+both. Nothing tests the budget yet, so green CI does not mean it is met; an automated
+check is a follow-up (TODO E67).
+
+- **RTL PR 4, logical properties and guard j (2026-12-13, TODO §E67): JS 140.35 →
+  140.36 kB (+0.01), CSS 18.73 → 18.67 kB (−0.06), shared chunk 44.23 kB unchanged.**
+  Measured against `0b39510`, at the branch's last code commit `ef40eb4` (`f3fb56b` on `main`); the `/course/`
+  base moves the same way (JS 140.33 unchanged, CSS 18.74 → 18.68). Of the four converted engines, three change
+  their own chunks (`InlineTypedGapExercise`, `LineMatchExercise`, `SelectExercise`);
+  phrase-reorder's change is its CSS (`PhraseReorderExercise.css`). `main.js` changes only
+  through the hashed names it references, which is where its +0.01 kB comes from: five
+  intended assets (those four and `main.css`) and 23 propagated, at each base. The CSS fell because
+  `src/guards/` left Tailwind's scan, taking four stray utilities its tests had shipped,
+  an empty media wrapper and the unused `--color-border` declaration with it. Guard j
+  itself ships nothing.
+- **Unrecorded growth, RTL PR 2's merge → `0b39510` (RTL PR 3, merged as `8860339`):
+  JS 140.11 → 140.35 kB (+0.24), shared chunk 43.91 → 44.23 kB (+0.32), CSS 18.73 kB
+  unchanged.** Found while measuring RTL PR 4; PR 3 logged no figure. Recorded so the next entry starts from a
+  measured base.
+- **RTL PR 2, language segments and spans; JS cap 140 → 141 kB (2026-12-11, maintainer,
+  TODO §E67): JS 139.76 → 140.11 kB (+0.35), shared chunk 43.62 → 43.91 kB (+0.29; named
+  `lang-*.js` on the base, `lo-schema-*.js` now), so entry plus preload 183.38 → 184.02
+  kB (+0.64). CSS 18.73 kB unchanged.** Measured against `0ac0427`. The five modules it
+  adds to `main` (`LangProvider`, `LangSpan`, `TitleText`, `lang-context`,
+  `lib/title-text`) are the renderer every title goes through, prerendered pages
+  included, so they cannot be lazy without breaking the first-render rule. They mark
+  text in another language for screen readers and browsers. The maintainer raised the
+  cap by 1 kB with this written reason rather than trim first; per-LO chunking and a
+  lazy `Select` remain the levers.
+- **Unrecorded growth, 2026-11-13 → `0ac0427` (several PRs, none logged here): JS
+  137.46 → 139.76 kB (+2.30), CSS 18.08 → 18.73 kB (+0.65).** Found while measuring RTL
+  PR 2; not part of it. Recorded so the next entry starts from a measured base.
 
 - **Word bank, several topics (2026-11-13, TODO §E63): JS 137.22 → 137.46 kB, CSS
   18.05 → 18.08 kB**: an entry's `topic` may be a list, and rows carry a key and a row id.
@@ -330,7 +368,8 @@ needs the number points here rather than restating it.
   unchanged**, against `main` built the same day. The drop is not a saving: the set's
   schema made `lo-schema.ts` import the media schema, so Rollup moved shared schema and
   rich-text code out of `main-*.js` into the shared chunk every page also loads (named
-  `lo-schema-*.js` before, `lang-*.js` now; 38.12 → 42.47 kB). The two together grew
+  `lo-schema-*.js` before, `lang-*.js` after; 38.12 → 42.47 kB. RTL PR 2 renamed it
+  `lo-schema-*.js` again, an accepted chunk-name change, E67). The two together grew
   176.02 → 177.06 kB (+1.04 kB): `TabSet` reused, the set's body, schema and loader
   checks. The 5.41 kB headroom above is therefore partly that move.
 - **Footer credits (2026-11-11, TODO §E56): JS 137.23 → 137.86 kB, CSS 17.97 → 18.01
@@ -689,13 +728,13 @@ needs the number points here rather than restating it.
 
 ### pre-push — tests before code leaves the machine
 
-- **What:** `.husky/pre-push` runs `bun run guards` (~1s) then `bun run test` (~10s). Either failing blocks the `git push`.
+- **What:** `.husky/pre-push` runs `bun run guards` (about 10 s) then `bun run test` (about 15 s). Either failing blocks the `git push`.
 - **Why:** colleagues work in **forks**, and GitHub ships every new fork with Actions
   switched **off** until the fork's owner enables it. Until they do, CI never runs on
   their pushes. The pre-push hook is the check they cannot forget to switch on: it
   self-installs on `bun install` like the pre-commit hook.
 - **Why guards first:** guards are a subset of `test`, so they run twice. That costs
-  ~1s and buys a fast, specific failure when a repo-wide invariant breaks, before the
+  about 10 s and buys a fast, specific failure when a repo-wide invariant breaks, before the
   full suite starts.
 - **Not on push:** `lint`, `format:check`, `lint:css` (pre-commit already covers staged
   files) and `build` (slowest step). CI still runs all of them.
@@ -1362,6 +1401,14 @@ them". 10 tests cover the edges.
   derived from Unicode CLDR data, and the notice travels with `cldr-core` in
   `node_modules` (the data is not copied into the repo or the build beyond the map's
   tags, scripts and directions).
+- **Title audit** _(RTL PR 2, spec §8.2)_: `bun scripts/title-audit.ts` lists every
+  plain-string title (the twelve fields that take language segments, found by schema
+  position) and how each is read: as English, as a popup's own `lang`, or, for a hover
+  card with no `lang`, inherited from each place its term is used, which the list flags
+  for review. It is a list for a person to review: what it lists never fails it, though
+  a file it cannot read or parse does. Tag only a title whose reading is wrong. Logic and
+  tests in `src/build/title-audit.ts`; its table mirrors the `TitleSchema` fields in
+  `course.config.ts` and `lo-schema.ts`, so a new title field is added to both.
 - **LTR regression check:** `bun scripts/dist-diff.ts <before-dist> <after-dist>`
   compares two builds with Vite's asset hashes dropped (`src/build/dist-compare.ts`):
   pages, stylesheets, other text and binaries must match; changed scripts are listed,
@@ -1400,6 +1447,13 @@ dependency the debug sandbox introduces, and it never reaches a bundle — verif
   `STRUCTURE.md`'s two `docs:tree` marker comments, and a paragraph that is only
   comments is dropped, as GitHub hides it (`drop_comment_paragraphs` in
   `docs-markdown.ts`).
+- **Also a parser for one generated list (RTL PR 5).** `src/docs/rtl-engines.ts`, behind
+  `bun run docs:rtl-engines`, rewrites the supported-engine list in
+  `docs/process/RIGHT-TO-LEFT.md` from `RTL_SUPPORTED`, and a test fails when the two
+  disagree. It runs markdown-it with `html: true` to find the real headings and marker
+  comments by their source lines, so an indented, tabbed or Setext heading, or one inside
+  a code block, is read as GitHub reads it. It only parses: nothing is rendered, and the
+  bytes outside the list are copied as they were.
 - **Why markdown-it over `marked`.** `marked` deprecated its own sanitise option and
   points at DOMPurify, which needs a DOM — awkward in a Node build step and a second
   dependency for a promise markdown-it keeps with a flag. markdown-it's default preset

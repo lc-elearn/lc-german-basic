@@ -21,8 +21,8 @@
  * There is no error to notice. That is precisely the failure a test has to convert into
  * a red one.
  *
- * WHY IT IS NOT IN `src/guards/`. That folder means "the nine guards" and
- * `bun run guards` is that glob. This is a staleness check over a config list, not a
+ * WHY IT IS NOT IN `src/guards/`. That folder holds the nine
+ * repository sweeps (guards b–j), and `bun run guards` is that glob. This is a staleness check over a config list, not a
  * clause of spec §17/§136/§138 — the same reasoning that put the docs-freshness test in
  * `src/docs/` rather than counting it as a tenth guard. It still runs in
  * `bun run test`, which is the gate.
@@ -80,10 +80,13 @@ function repoRoot(): string {
 
 /** Every wrapper module name in `src/components/ui`, without its extension. */
 export function readUiModules(rootDir: string = repoRoot()): string[] {
-  return readdirSync(path.join(rootDir, UI_DIR))
-    .filter((name) => name.endsWith('.tsx'))
-    .map((name) => name.replace(/\.tsx$/, ''))
-    .sort();
+  return (
+    readdirSync(path.join(rootDir, UI_DIR))
+      // A colocated test (select.test.tsx) is not a wrapper: nothing imports it.
+      .filter((name) => name.endsWith('.tsx') && !name.endsWith('.test.tsx'))
+      .map((name) => name.replace(/\.tsx$/, ''))
+      .sort()
+  );
 }
 
 /** Every `.ts`/`.tsx` file under `src/`, as path + text. */
