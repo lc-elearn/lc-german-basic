@@ -4,7 +4,7 @@
 PR 1 approved, implemented and merged 2026-12-10 as
 [PR 204](https://github.com/lc-elearn/lc-base-template/pull/204) (`16d1356`); PR 2 merged
 2026-12-11 (PR 209), PR 3 2026-12-12 (PR 211) and PR 4 2026-12-13 (PR 213, `main`
-`8113740`; TODO E67). PR 5 is next and not started. Every later PR,
+`8113740`; TODO E67). PR 5 merged 2026-12-14 (PR 217, `main` `00b62c4`; TODO E67). Every later PR,
 publishing, M2 and M3 still need Ped's separate go-ahead (§14.6). · **Checked at:** `main` `2072b0f` · **TODO:** E67 (added 2026-12-09) · **Builds on:**
 [`../process/2026-12-08-rtl-review.md`](../process/2026-12-08-rtl-review.md) (the
 code-verified review: risks R1–R14, proposals P1–P10, decisions D1–D11) and
@@ -855,7 +855,10 @@ its own implementation plan. The "Needs" column lists the PRs each one builds on
 (revision 3, `a6046b9`, approved by Ped 2026-12-10); PR 4's is
 [`docs/process/2026-12-12-rtl-pr4-plan.md`](../process/2026-12-12-rtl-pr4-plan.md)
 (revision 2, approved by Ped 2026-12-13 after Codex's review; merged the same day as PR 213), which estimated 3–4.5
-working days against the table's 1–1.5. After M1: Ped's review, manual acceptance (M2), then M3
+working days against the table's 1–1.5; PR 5's is
+[`docs/process/2026-12-13-rtl-pr5-plan.md`](../process/2026-12-13-rtl-pr5-plan.md)
+(revision 2, approved by Ped 2026-12-13 after Codex's review), which estimated 1–1.5
+working days against the table's 0.5. After M1: Ped's review, manual acceptance (M2), then M3
 with its own approval (migration tool 1–2 days, plus the lessons).
 
 ## 11. Open items
