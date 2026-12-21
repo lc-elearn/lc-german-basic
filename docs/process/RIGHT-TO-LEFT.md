@@ -2,13 +2,37 @@
 
 **The entry point for the right-to-left (RTL) work.** Start here. The design is
 [`../specs/2026-12-08-rtl-design.md`](../specs/2026-12-08-rtl-design.md): its architecture
-is approved in principle and PR 1 is in review as
-[PR 204](https://github.com/lc-elearn/lc-base-template/pull/204); everything after PR 1
-still needs Ped's go-ahead. Its §2 is the single list of decisions, so this file only summarises them.
+is approved in principle and PR 1 was merged 2026-12-10 as
+[PR 204](https://github.com/lc-elearn/lc-base-template/pull/204) (`16d1356`). PR 2 (language
+segments, rich-text spans, direction context, title audit) was built 2026-12-11 on branch
+`claude/rtl-segments-d10926` on `0ac0427` and validated and source-reviewed the same day:
+full debug suite and required gate green, Codex's review with no remaining blocking issue,
+and `dist-diff` explained by the planned changes plus one bounded chunk-name exception
+(`assets/lang-*.js` → `assets/lo-schema-*.js`). Counts and details are in E67 in
+`TODO.md`. **PR 2 merged 2026-12-11** as [PR 209](https://github.com/lc-elearn/lc-base-template/pull/209), rebase-merged with Ped's go-ahead
+(top commit `a105840` on `main`; all five CI checks green on its last head `329b684a`), with its
+bundle budget raised to < 141 kB by Ped's decision. **PR 3 merged 2026-12-12** as
+[PR 211](https://github.com/lc-elearn/lc-base-template/pull/211) (guard i: effective
+language, Arabic and Persian letter rules, bidi controls, reviewed teaching examples),
+rebase-merged with Ped's go-ahead after Codex's review; `main` `8860339`, all five CI
+checks green. **PR 4 merged 2026-12-13** as [PR 213](https://github.com/lc-elearn/lc-base-template/pull/213) (logical properties in
+course-content code, and guard j), from plan revision 2, rebase-merged with Ped's go-ahead
+after Codex's independent review; `main` `8113740`, tree `153fa1e` (the approved tree),
+with CI and Pages green on `main` after the merge. Ped closed all four of its checkpoints
+(TODO E67). **PR 5 merged 2026-12-14** as [PR 217](https://github.com/lc-elearn/lc-base-template/pull/217) (the
+`RTL_SUPPORTED` load-time gate), from plan revision 2
+[`2026-12-13-rtl-pr5-plan.md`](2026-12-13-rtl-pr5-plan.md), rebase-merged with Ped's
+go-ahead after Codex's reviews of all three checkpoints and of the pull request; `main`
+`00b62c4`, tree `d5f43c9` (the approved tree), with CI and Pages green on `main` after the
+merge. A right-to-left course now fails to load any exercise whose engine is not in the
+[supported-engine list](#supported-engines) below, which is empty, so every engine is
+refused for now. **PR 6 is next**: not started, and it needs its own plan and Ped's
+go-ahead. The spec's §2 is the single list of decisions, so this file
+only summarises them.
 The work is tracked as E67 in [`TODO.md`](TODO.md); ROADMAP item 1 shrinks to a pointer in
 PR 14 (spec §10), as [`../ROADMAP.md`](../ROADMAP.md) says items do.
 
-Last updated 8 December 2026, after the brainstorm.
+Last updated 14 December 2026, after PR 5 merged as PR 217.
 
 ## Decided so far
 
@@ -21,6 +45,11 @@ Last updated 8 December 2026, after the brainstorm.
   through the usual template update ([the review](2026-12-08-rtl-review.md), §1). A second
   RTL starter site is built from the same code, with its own Arabic content and
   configuration (Ped, 8 December 2026).
+- **Keyboard order and input direction** (Ped, 11 December 2026): focus follows logical
+  reading order with native tabbing, direction is scoped to the content, and input
+  direction follows the expected answer. Specified only, in the spec's
+  [§6.6](../specs/2026-12-08-rtl-design.md#66-keyboard-order-and-input-direction), with
+  its acceptance checks; nothing is implemented or verified yet.
 - **Everything else decided in the brainstorm** is in the spec's §2: release-1 scope,
   explicit language markup, D2, D3, D6, D7, D8, D10, D11, media rights. The spec's
   milestones: M1 the RTL starter (the immediate one), M2 Arabic supported, M3 migrating
@@ -36,6 +65,24 @@ Last updated 8 December 2026, after the brainstorm.
 2. The brief it answers: `~/Desktop/___/LC-Base-Template-RTL-Review-Brief.md` (outside
    the repo).
 3. The old Arabic lessons below: `~/Desktop/___/arabic/*.zip` (outside the repo).
+
+## Supported engines
+
+A course whose language runs right to left may use only the exercise engines listed here
+(spec §5.5). The list is `RTL_SUPPORTED` in `src/config/exercise-types.ts`; the lines
+between the markers below are written from it by `bun run docs:rtl-engines`, and a test
+fails if they disagree, so edit the list, never these lines. A lesson in such a course
+that names any other engine fails to load, naming the engine, the file and this section
+(`src/lo/rtl-gate.ts`). While the list is empty that is all 15 engines in
+`EXERCISE_TYPE_KEYS`; engines join it in the approved engine waves across PRs 10–13
+(spec §10), and with the registry unchanged nine would remain unsupported after the six
+planned for M1.
+
+<!-- rtl-engines:start -->
+
+No exercise engines are currently supported in right-to-left courses.
+
+<!-- rtl-engines:end -->
 
 ## The old Arabic lessons (audited 8 December 2026)
 
@@ -160,7 +207,24 @@ through.
   tatweel letter forms, Arabic-Indic digits. Settled as provisional fonts confirmed from
   samples (spec §7).
 
-## Next step
+## Where it stands
 
-Ped reviews the spec. No code and no publishing until he approves it. Then the first
-milestone is M1, the RTL starter (spec §10); these eight lessons move later (M3).
+The spec's architecture is approved (Ped, 9 December 2026), and the work goes PR by PR
+(spec §10), each with Ped's go-ahead; the live state is TODO §E67. PR 1 (the language
+map), PR 2 (segments and language spans) and PR 3 (guard i: effective language, Arabic
+and Persian letter rules, bidi controls, and reviewed teaching examples, merged
+2026-12-12 as PR 211, `main` `8860339`) are merged; what PR 3 decided is in the guard
+spec's §7
+([`2026-11-12-text-integrity-guard-design.md`](../specs/2026-11-12-text-integrity-guard-design.md)).
+Its follow-ups stay open in E67: the Russian course's 79 strings and the retirement of
+`RU_LEGACY_RULE_4`, four accessibility findings, and the render fields it could not
+verify. **PR 4 (logical properties and guard j) merged 2026-12-13** as PR 213 (`main` `8113740`):
+course-content code under `src/exercises/` and `src/lo/` writes start and end, guard j
+fails a physical side there unless one of its eleven reviewed exceptions names it, and it
+adds no `dir`, so nothing renders right to left yet. Its routed findings stay with their
+PRs (G1 PR 9, G5 PR 13, X1 PR 10, L1 PR 7; E67 has the list). **PR 5 (the
+`RTL_SUPPORTED` load-time gate) merged 2026-12-14** as PR 217: a right-to-left course
+refuses any engine not on the list, which ships empty. The first
+milestone is M1, the RTL starter; these eight lessons move later (M3). No RTL page is
+published before PR 6, PR 7 and Ped's go-ahead, and nothing here makes RTL acceptance
+complete.

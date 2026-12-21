@@ -36,8 +36,11 @@
  * Specs: docs/specs/2026-10-07-tabs-block-design.md §4, §5;
  *        docs/specs/2026-11-11-tab-exercises-design.md §5.
  */
-import { useState, type ReactNode } from 'react';
+import { useId, useState, type ReactNode } from 'react';
 import { FOCUS_OUTLINE } from './focus-outline';
+import { TitleRun, TitleText } from '@/components/lang/TitleText';
+import type { Title } from '@/config/title-schema';
+import { plainText } from '@/lib/title-text';
 import {
   Select,
   SelectContent,
@@ -103,19 +106,32 @@ const PANEL_CLASSES = [
 /** One tab: a stable key, its visible label (also its name), and its panel. */
 export interface TabSetTab {
   readonly key: string;
-  readonly label: string;
+  readonly label: Title;
   readonly panel: ReactNode;
 }
 
-interface TabSetProps {
-  /** The tab row's accessible name (and the narrow dropdown's). */
-  label: string;
-  tabs: readonly TabSetTab[];
-}
+/**
+ * The tab row's accessible name (and the narrow dropdown's): a plain `label`, or the id
+ * of a visible heading to be `labelledBy`. A name from the DOM keeps a segmented title's
+ * language marks (RTL spec §4.5, §6.4); the tabs block passes its own `label`, the
+ * exercise set its accordion heading.
+ */
+type TabSetName = { label: string } | { labelledBy: string };
 
-export function TabSet({ label, tabs }: TabSetProps) {
+type TabSetProps = TabSetName & { tabs: readonly TabSetTab[] };
+
+export function TabSet(props: TabSetProps) {
+  const { tabs } = props;
   // Values are the tab's index: stable, because tabs are static config.
   const [value, setValue] = useState('0');
+  const name =
+    'label' in props ? { 'aria-label': props.label } : { 'aria-labelledby': props.labelledBy };
+  // Base UI links a tab to its panel only after hydration, so the prerendered page had
+  // tabs with no aria-controls (W3C Nu). Stable ids, set on both sides, put the links in
+  // the markup from the start; Base UI keeps using these ids once it takes over.
+  const uid = useId();
+  const tabId = (index: number) => `${uid}-tab-${index}`;
+  const panelId = (index: number) => `${uid}-panel-${index}`;
 
   return (
     // Its own container: "wide" is this set's width, not the viewport's.
@@ -128,33 +144,53 @@ export function TabSet({ label, tabs }: TabSetProps) {
               if (next !== null) setValue(next);
             }}
           >
-            <SelectTrigger aria-label={label} className={SELECT_TRIGGER_CLASSES}>
-              <SelectValue>{(chosen: string) => tabs[Number(chosen)]?.label}</SelectValue>
+            <SelectTrigger {...name} className={SELECT_TRIGGER_CLASSES}>
+              <SelectValue>
+                {(chosen: string) => {
+                  const tab = tabs[Number(chosen)];
+                  return tab === undefined ? null : <TitleRun value={tab.label} />;
+                }}
+              </SelectValue>
             </SelectTrigger>
             <SelectContent>
               {tabs.map((tab, index) => (
                 <SelectItem key={tab.key} value={String(index)}>
-                  {tab.label}
+                  <TitleRun value={tab.label} />
                 </SelectItem>
               ))}
             </SelectContent>
           </Select>
         </div>
-        <TabsList aria-label={label} activateOnFocus className={LIST_CLASSES}>
+        <TabsList {...name} activateOnFocus className={LIST_CLASSES}>
           {tabs.map((tab, index) => (
-            <TabsTrigger key={tab.key} value={String(index)} className={TRIGGER_CLASSES}>
+            <TabsTrigger
+              key={tab.key}
+              value={String(index)}
+              id={tabId(index)}
+              aria-controls={panelId(index)}
+              className={TRIGGER_CLASSES}
+            >
               {/* An invisible bold copy of the label, drawn by `::after` in the same grid
                   cell, keeps the tab as wide as its bold label, so selecting it does not
                   push its neighbours (issue 193). Generated content, so the label is in
                   the page's text once; `invisible` keeps it out of the accessible name. */}
-              <span data-label={tab.label} className={LABEL_CLASSES}>
-                <span className="col-start-1 row-start-1">{tab.label}</span>
+              <span data-label={plainText(tab.label)} className={LABEL_CLASSES}>
+                <span className="col-start-1 row-start-1">
+                  <TitleText value={tab.label} />
+                </span>
               </span>
             </TabsTrigger>
           ))}
         </TabsList>
         {tabs.map((tab, index) => (
-          <TabsContent key={tab.key} value={String(index)} keepMounted className={PANEL_CLASSES}>
+          <TabsContent
+            key={tab.key}
+            value={String(index)}
+            id={panelId(index)}
+            aria-labelledby={tabId(index)}
+            keepMounted
+            className={PANEL_CLASSES}
+          >
             {tab.panel}
           </TabsContent>
         ))}

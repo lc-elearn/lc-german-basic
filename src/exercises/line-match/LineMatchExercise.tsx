@@ -370,7 +370,7 @@ export default function LineMatchExercise({ config }: ExerciseComponentProps) {
         src={resolveAsset(item.image ?? '')}
       />
     ) : (
-      <span className="min-w-0 text-left font-semibold text-foreground">{item.prompt}</span>
+      <span className="min-w-0 text-start font-semibold text-foreground">{item.prompt}</span>
     );
 
   // ---- Mobile layout: picture + <Select> dropdown ----
@@ -408,11 +408,25 @@ export default function LineMatchExercise({ config }: ExerciseComponentProps) {
               ? `Word matching picture: ${item.localLanguage ?? key}`
               : `Word matching: ${item.prompt}`}
           </label>
-          <Select value={picked} onValueChange={(next) => handleSelectChange(key, next ?? '')}>
-            <SelectTrigger id={selectId} className="w-full">
-              <SelectValue placeholder="Choose the matching word">
+          {/* No answer is null, not '': base-ui counts '' as chosen. The renderer draws
+              the muted placeholder itself, as the select exercise does. */}
+          <Select
+            value={picked === '' ? null : picked}
+            onValueChange={(next) => handleSelectChange(key, next ?? '')}
+          >
+            <SelectTrigger
+              id={selectId}
+              className="w-full hover:[&_[data-select-placeholder]]:text-foreground data-popup-open:[&_[data-select-placeholder]]:text-foreground"
+            >
+              <SelectValue>
                 {(value) =>
-                  value ? <span lang={TARGET_LANG}>{wordLabel(String(value))}</span> : null
+                  value == null || value === '' ? (
+                    <span data-select-placeholder="" className="text-muted-foreground">
+                      Choose the matching word
+                    </span>
+                  ) : (
+                    <span lang={TARGET_LANG}>{wordLabel(String(value))}</span>
+                  )
                 }
               </SelectValue>
             </SelectTrigger>
@@ -462,7 +476,7 @@ export default function LineMatchExercise({ config }: ExerciseComponentProps) {
           className={`flex h-full w-full items-center gap-3 rounded-xl border px-3 py-2 transition ${isCorrect ? 'border-success bg-success/10' : isActive ? 'border-primary bg-primary/10' : connected ? 'border-primary/50 bg-card' : 'border-border/70 bg-card hover:bg-accent/40'}`}
         >
           {renderSource(item)}
-          <span className="ml-auto" ref={(node) => setSourceNode(key, node)}>
+          <span className="ms-auto" ref={(node) => setSourceNode(key, node)}>
             <span aria-hidden="true" className={dotClass(tone)} />
           </span>
         </button>
@@ -494,7 +508,7 @@ export default function LineMatchExercise({ config }: ExerciseComponentProps) {
           aria-label={`Word ${item.label}: select to connect`}
           aria-pressed={isActive}
           onClick={() => handleTargetActivate(key)}
-          className={`flex h-full w-full items-center gap-3 rounded-lg border px-3 py-2 text-left transition ${isCorrect ? 'border-success bg-success/10' : isActive ? 'border-primary bg-primary/10' : connectedSource ? 'border-primary/50 bg-card' : 'border-border/70 bg-card hover:bg-accent/40'}`}
+          className={`flex h-full w-full items-center gap-3 rounded-lg border px-3 py-2 text-start transition ${isCorrect ? 'border-success bg-success/10' : isActive ? 'border-primary bg-primary/10' : connectedSource ? 'border-primary/50 bg-card' : 'border-border/70 bg-card hover:bg-accent/40'}`}
         >
           <span ref={(node) => setTargetNode(key, node)}>
             <span aria-hidden="true" className={dotClass(tone)} />
